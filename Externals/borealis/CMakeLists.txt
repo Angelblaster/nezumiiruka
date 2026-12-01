@@ -46,6 +46,33 @@ list(APPEND _brls_sources "${_brls_extern}/nanovg/nanovg.c")
 set_source_files_properties("${_brls_extern}/nanovg/nanovg.c" PROPERTIES
   COMPILE_DEFINITIONS STB_IMAGE_STATIC)
 
+# Every piece of text borealis draws goes through Label::setText. Compile a copy of label.cpp whose
+# setText first passes the text through brls::g_label_text_filter, which the Switch frontend points
+# at its UI translation table (DolphinSwitch/TranslationSwitch.cpp). The submodule stays untouched.
+set(_label_src "${_brls}/lib/views/label.cpp")
+list(REMOVE_ITEM _brls_sources "${_label_src}")
+file(READ "${_label_src}" _label_code)
+set(_label_hook_old "void Label::setText(const std::string& text)\n{\n")
+set(_label_hook_new [=[
+std::string (*g_label_text_filter)(const std::string&) = nullptr;
+
+void Label::setText(const std::string& unfiltered_text)
+{
+    const std::string text =
+        g_label_text_filter ? g_label_text_filter(unfiltered_text) : unfiltered_text;
+]=])
+string(FIND "${_label_code}" "${_label_hook_old}" _label_hook_pos)
+if(_label_hook_pos EQUAL -1)
+  message(FATAL_ERROR "borealis Label::setText changed; update the translation hook in "
+                      "${CMAKE_CURRENT_LIST_FILE}")
+endif()
+string(REPLACE "${_label_hook_old}" "${_label_hook_new}" _label_code "${_label_code}")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp.tmp" "${_label_code}")
+configure_file("${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp.tmp"
+               "${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp" COPYONLY)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_label_src}")
+list(APPEND _brls_sources "${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp")
+
 add_library(borealis STATIC ${_brls_sources})
 target_include_directories(borealis PUBLIC
   "${_brls}/include"
@@ -53,8 +80,10 @@ target_include_directories(borealis PUBLIC
   "${_brls}/include/borealis/extern/nanovg"
   "${_brls_extern}/tweeny/include"
   "${_brls_extern}/switch-libpulsar/include"
-  "${GLM_INCLUDE_DIR}"
 )
+# glm lives in the portlibs include directory, which can also hold a newer system tinyxml2.h
+# (switch-tinyxml2). Search it after the bundled headers so borealis keeps its own tinyxml2.
+target_include_directories(borealis SYSTEM PUBLIC "${GLM_INCLUDE_DIR}")
 target_compile_definitions(borealis PUBLIC
   BOREALIS_USE_DEKO3D
   BRLS_RESOURCES="romfs:/"
