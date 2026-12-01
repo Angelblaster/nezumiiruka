@@ -1,0 +1,167 @@
+# Literals of the Switch frontend that are deliberately not translated (file names, config keys,
+# crash log text, button names, product names, units...). "tsvtool.py extract" skips them, so after
+# an upstream update it only lists new or changed UI text. One literal per line, same escapes as
+# the TSV source column.
+OnFrame
+\n\nThe server responded with HTTP {}.
+Switch - 
+PadProfile
+WiimoteProfile
+GBA.ini
+Nezumiiruka
+crash.log
+instruction abort
+misaligned PC
+misaligned SP
+SError
+bad SVC
+trap
+data abort or other
+unknown
+saved frame at %016lx is not readable\n
+saved fp %016lx  caller %016lx (+%lx)\n
+saved fp %016lx  caller %016lx\n
+stack at %016lx is not readable\n
+stack dump (%zu words):\n
+  +%03zx %016lx  module +%lx\n
+  +%03zx %016lx\n
+nezumiiruka stopped at brk #%u%s\n
+ (__builtin_trap)
+nezumiiruka crashed: %s (error_desc 0x%x)\n
+AArch32 exception frame; register dump omitted.\n
+pc  %016lx  lr  %016lx\n
+sp  %016lx  fp  %016lx\n
+far %016lx  esr %08x  pstate %08x\n
+x%-2d %016lx  x%-2d %016lx\n
+x%-2d %016lx\n
+build id %s\n
+module base %016lx\n
+pc +%lx  lr +%lx  (aarch64-none-elf-addr2line -e nezumiiruka.elf)\n
+pc +%lx  lr outside module  (aarch64-none-elf-addr2line -e nezumiiruka.elf)\n
+pc is outside the module.\n
+sdmc
+nezumiiruka aborted. Something called abort().\n
+abort called from +%lx  (aarch64-none-elf-addr2line -e nezumiiruka.elf)\n
+The break below is what the crash report describes.\n
+Skylanders
+Infinity
+Giants
+Spyro's Adventure
+SuperChargers
+Swap Force
+Trap Team
+GBA screen
+NAND title {:016x}
+GCSaves
+Erista
+Mariko
+Lite
+OLED
+stock
+faster memory and GPU
+faster memory
+{:.1f} MHz
+Nezumiiruka {}\n
+console {}, firmware {}.{}.{}{}, {}\n
+ (Atmosphere)
+docked
+handheld
+clocks: CPU {}, GPU {}, memory {}; clock profile {} (configuration {:#010x})\n
+{}riivolution/config/{}.xml
+riivolution
+ko
+roms
+{}RetroAchievements
+rb
+wb
+codes.rc24.xyz
+ZL
+ZR
+SL
+SR
+Left 
+Sideways 
+Accel Down
+Accel Left
+Accel Up
+Accel Backward
+Accel Forward
+Accel Right
+Gyro Pitch Down
+Gyro Pitch Up
+Gyro Roll Left
+Gyro Roll Right
+Gyro Yaw Left
+Gyro Yaw Right
+My 
+GC
+WAD
+, {} blocks
+save:
+{} of {}
+erase
+import
+export
+YYYY-MM-DD HH:MM
+{} px
+2× MSAA
+2× SSAA
+4× MSAA
+4× SSAA
+NTSC-M (SMPTE 170M)
+NTSC-J (ARIB TR-B9)
+PAL (EBU)
+NTSC-J
+NTSC-U
+PAL
+NTSC-K
+32 ms
+48 ms
+64 ms
+80 ms
+100 ms
+150 ms
+200 ms
+64 MiB
+128 MiB
+256 MiB
+512 MiB
+1 GiB
+2 GiB
+Vulkan
+Choose the 
+\n\nPress B to cancel.
+ Check the log for details.
+\nand {} more
+ Repairing it removes these titles, along with their saves:\n{}\n\nThey can be reinstalled afterwards.
+The NAND backup could not be imported.\n\n
+keys.bin
+WiiSaves
+vWii Menu
+title.tmd
+EUR
+JPN
+KOR
+ (Vulkan)
+ (standard)
+Nezumiiruka {}{}
+Nezumiiruka {}
+text
+Translations
+en
+https://api.github.com/repos/PalindromicBreadLoaf/nezumiiruka/releases?per_page=20
+nezumiiruka.nro
+nezumiiruka-vulkan.nro
+sha256:
+NRO0
+draft
+tag_name
+body
+prerelease
+assets
+name
+browser_download_url
+size
+digest
+ReleaseNotes.txt
+number

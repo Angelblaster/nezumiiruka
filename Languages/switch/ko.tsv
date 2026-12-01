@@ -1,0 +1,1160 @@
+# Nezumiiruka (Switch) Korean UI translation / 한국어 UI 번역
+#
+# Format: context<TAB>source<TAB>translation<TAB>note  (see Tools/switch-translation/tsvtool.py)
+# - source must match the English text in the code exactly. \n = newline, \t = tab, \\ = backslash.
+# - {} in a source is a value filled in by the code. In the translation, {} takes the values in
+#   order and {0}, {1}... take them by position. Keep every value of the source.
+# - note "text": let a short pattern capture text (by default it only captures numbers).
+# - An entry with an empty translation is ignored.
+# - To change translations without rebuilding, put a TSV with just the changed lines at
+#   sdmc:/switch/nezumiiruka/Translations/ko.tsv. Its entries replace the built-in ones.
+
+# --- borealis ---
+borealis	OK	확인	
+borealis	Cancel	취소	
+borealis	Back	뒤로	
+borealis	Exit	종료	
+borealis	You will exit this app	앱을 종료합니다	
+borealis	Open	열기	
+borealis	On	켬	
+borealis	Off	끔	
+borealis	Delete	삭제	
+borealis	Save	저장	
+borealis	Please input...	입력해 주세요...	
+borealis	Submit	입력 완료	
+
+# --- MainSwitch ---
+MainSwitch	Not a readable disc image.	읽을 수 없는 디스크 이미지입니다.	
+MainSwitch	Could not acquire the window.	화면을 준비하지 못했습니다.	
+MainSwitch	Could not boot. Check the log.	부팅하지 못했습니다. 로그를 확인해 주세요.	
+MainSwitch	WARNING: applet mode. Relaunch by holding R while starting a game.	경고: 애플릿 모드로 실행 중입니다. 게임을 실행할 때 R 버튼을 누른 채로 다시 실행해 주세요.	
+
+# --- ShellGameList ---
+ShellGameList	All	전체	
+ShellGameList	GameCube	게임큐브	
+ShellGameList	No cover	커버 없음	
+ShellGameList	Platform	플랫폼	
+ShellGameList	Region	지역	
+ShellGameList	Game ID	게임 ID	
+ShellGameList	Title ID	타이틀 ID	
+ShellGameList	Played	플레이 시간	
+ShellGameList	File	파일	
+ShellGameList	Size	크기	
+ShellGameList	Format	포맷	
+ShellGameList	Options	옵션	
+ShellGameList	Jump to	이동	
+ShellGameList	Wii Menu	Wii 메뉴	
+ShellGameList	Previous	이전	
+ShellGameList	Next	다음	
+ShellGameList	Filter	필터	
+ShellGameList	{} mounted as {}	{} 연결됨 ({})	
+ShellGameList	USB drive removed	USB 드라이브가 분리되었습니다	
+ShellGameList	No games found	게임을 찾지 못했습니다	
+ShellGameList	No games match this filter	이 필터에 맞는 게임이 없습니다	
+ShellGameList	ZL / ZR to change	ZL / ZR로 변경	
+ShellGameList	1 game	게임 1개	
+ShellGameList	{} games	게임 {}개	number
+ShellGameList	The Wii Menu is not installed. Install it with an online system update or by importing a NAND backup under Settings > Wii system.	Wii 메뉴가 설치되어 있지 않습니다. 설정 > Wii 시스템에서 온라인 시스템 업데이트를 하거나 NAND 백업을 가져와 설치해 주세요.	
+ShellGameList	Jumping by letter needs the list sorted by title or file name.	글자로 이동하려면 목록을 제목이나 파일 이름 순으로 정렬해야 합니다.	
+ShellGameList	{} (revision {})	{} (리비전 {})	text
+ShellGameList	{} (disc {})	{} (디스크 {})	text
+ShellGameList	{} (revision {}, disc {})	{} (리비전 {}, 디스크 {})	text
+
+# --- ShellFilePicker ---
+ShellFilePicker	Use this folder	이 폴더 사용	
+ShellFilePicker	Parent folder	상위 폴더	
+ShellFilePicker	SD card	SD 카드	
+ShellFilePicker	Folder	폴더	
+ShellFilePicker	Nothing to choose here	선택할 수 있는 항목이 없습니다	
+
+# --- ShellFormat ---
+ShellFormat	Triforce	Triforce	
+ShellFormat	WiiWare	WiiWare	
+ShellFormat	Homebrew	홈브류	
+ShellFormat	Unknown	알 수 없음	
+ShellFormat	revision {}	리비전 {}	number
+ShellFormat	disc {}	디스크 {}	number
+ShellFormat	revision {}, disc {}	리비전 {}, 디스크 {}	composed
+ShellFormat	{}, {} blocks	{}, {} 블록	pattern
+ShellFormat	Never played	플레이 기록 없음	
+ShellFormat	Under a minute	1분 미만	
+ShellFormat	{} min	{}분	number
+ShellFormat	{} h {:02} min	{}시간 {}분	number
+
+# --- DiscIO ---
+DiscIO	Japan	일본	
+DiscIO	USA	미국	
+DiscIO	Europe	유럽	
+DiscIO	Korea	한국	
+DiscIO	Australia	호주	
+DiscIO	France	프랑스	
+DiscIO	Germany	독일	
+DiscIO	Italy	이탈리아	
+DiscIO	Netherlands	네덜란드	
+DiscIO	Russia	러시아	
+DiscIO	Spain	스페인	
+DiscIO	Taiwan	대만	
+DiscIO	World	전 세계	
+
+# --- ShellSettings ---
+ShellSettings	Custom	사용자 지정	
+ShellSettings	Default ({})	기본값 ({})	
+ShellSettings	Anything left on Default follows the global settings.	기본값으로 둔 항목은 전체 설정을 따릅니다.	
+ShellSettings	Date and time	날짜와 시간	
+ShellSettings	Enter the date as YYYY-MM-DD HH:MM.	날짜를 YYYY-MM-DD HH:MM 형식으로 입력해 주세요.	
+ShellSettings	Date and time (YYYY-MM-DD HH:MM)	날짜와 시간 (YYYY-MM-DD HH:MM)	
+ShellSettings	Switch	Switch	
+ShellSettings	Clock profile	클럭 프로필	
+ShellSettings	Stock (memory 1331 MHz)	기본 (메모리 1331 MHz)	
+ShellSettings	Faster memory (1600 MHz)	메모리 클럭 상승 (1600 MHz)	
+ShellSettings	Faster memory and GPU (460 MHz)	메모리·GPU 클럭 상승 (460 MHz)	
+ShellSettings	Faster memory helps most games. GPU is almost always unnecessary.	메모리 클럭 상승은 대부분의 게임에 도움이 됩니다. GPU 클럭 상승은 거의 필요하지 않습니다.	
+ShellSettings	Performance overlay	성능 오버레이	
+ShellSettings	Statistics	통계	
+ShellSettings	Statistics and graphs	통계 + 그래프	
+ShellSettings	Press L3 and R3 together in game to cycle the overlay.	게임 중에 L3와 R3를 동시에 누르면 오버레이 표시를 전환할 수 있습니다.	
+ShellSettings	Emulation speed	에뮬레이션 속도	
+ShellSettings	Speed limit	속도 제한	
+ShellSettings	Unlimited	무제한	
+ShellSettings	100% (full speed)	100% (정상 속도)	
+ShellSettings	Interface	인터페이스	
+ShellSettings	Language	언어	
+ShellSettings	Menus switch language as they are opened again.	메뉴를 다시 열면 바뀐 언어로 표시됩니다.	
+ShellSettings	Show on-screen messages	화면 메시지 표시	
+ShellSettings	On-screen text size	화면 메시지 글자 크기	
+ShellSettings	Small	작게	
+ShellSettings	Medium	보통	
+ShellSettings	Large	크게	
+ShellSettings	Extra large	아주 크게	
+ShellSettings	Enable cheats	치트 사용	
+ShellSettings	Track time played	플레이 시간 기록	
+ShellSettings	Discs	디스크	
+ShellSettings	Change discs automatically	디스크 자동 교체	
+ShellSettings	Renderer	렌더러	
+ShellSettings	Video backend	비디오 백엔드	
+ShellSettings	V-Sync	수직 동기화	
+ShellSettings	Display	화면	
+ShellSettings	Internal resolution	내부 해상도	
+ShellSettings	Auto (window size)	자동 (화면 크기)	
+ShellSettings	Native (640×528)	원본 (640×528)	
+ShellSettings	2× (1280×1056) for 720p	2× (1280×1056) 720p용	
+ShellSettings	3× (1920×1584) for 1080p	3× (1920×1584) 1080p용	
+ShellSettings	Auto sets 2× in handheld and 3× when docked	자동은 휴대 모드에서 2×, TV 모드에서 3×로 설정합니다	
+ShellSettings	Aspect ratio	화면 비율	
+ShellSettings	Auto	자동	
+ShellSettings	Force 16:9	16:9 고정	
+ShellSettings	Force 4:3	4:3 고정	
+ShellSettings	Stretch to screen	화면에 맞춰 늘이기	
+ShellSettings	Screen position	화면 위치	
+ShellSettings	Centre	가운데	
+ShellSettings	Left	왼쪽	
+ShellSettings	Right	오른쪽	
+ShellSettings	Widescreen hack	와이드스크린 핵	
+ShellSettings	Crop to aspect ratio	화면 비율에 맞춰 자르기	
+ShellSettings	Crop left and right	좌우 자르기	
+ShellSettings	Crop top and bottom	상하 자르기	
+ShellSettings	Hides the black borders some games leave around the picture.	일부 게임에서 화면 둘레에 생기는 검은 테두리를 숨깁니다.	
+ShellSettings	Output resampling	출력 리샘플링	
+ShellSettings	Default	기본값	
+ShellSettings	Bilinear	바이리니어	
+ShellSettings	Bicubic: B-spline	바이큐빅: B-스플라인	
+ShellSettings	Bicubic: Mitchell-Netravali	바이큐빅: Mitchell-Netravali	
+ShellSettings	Bicubic: Catmull-Rom	바이큐빅: Catmull-Rom	
+ShellSettings	Sharp bilinear	샤프 바이리니어	
+ShellSettings	Area sampling	영역 샘플링	
+ShellSettings	Shaders	셰이더	
+ShellSettings	Shader compilation	셰이더 컴파일	
+ShellSettings	Specialised (stutters)	특수화 (끊김 있음)	
+ShellSettings	Exclusive ubershaders	우버셰이더만 사용	
+ShellSettings	Hybrid ubershaders	하이브리드 우버셰이더	
+ShellSettings	Skip drawing until compiled	컴파일 전까지 그리기 건너뛰기	
+ShellSettings	Compile shaders before starting	시작 전에 셰이더 컴파일	
+ShellSettings	Texture filtering	텍스처 필터링	
+ShellSettings	Anisotropic filtering	비등방성 필터링	
+ShellSettings	Game default	게임 기본값	
+ShellSettings	Force nearest	최근접 강제	
+ShellSettings	Force linear	선형 강제	
+ShellSettings	Arbitrary mipmap detection	임의 밉맵 감지	
+ShellSettings	Custom textures	사용자 텍스처	
+ShellSettings	Load custom textures	사용자 텍스처 불러오기	
+ShellSettings	Prefetch custom textures	사용자 텍스처 미리 불러오기	
+ShellSettings	Put each texture pack in {}<game ID>. Prefetching reads the whole pack while the game starts, which avoids stutter but takes memory.	텍스처 팩은 {}<게임 ID> 폴더에 넣어 주세요. 미리 불러오기는 게임을 시작할 때 팩 전체를 읽어 두기 때문에 끊김이 줄지만 메모리를 더 사용합니다.	
+ShellSettings	Image quality	화질	
+ShellSettings	Anti-aliasing	안티에일리어싱	
+ShellSettings	Scaled EFB copy	EFB 복사 배율 적용	
+ShellSettings	Per-pixel lighting	픽셀 단위 조명	
+ShellSettings	Force 24-bit colour	24비트 색상 강제	
+ShellSettings	Disable fog	안개 끄기	
+ShellSettings	Disable copy filter	복사 필터 끄기	
+ShellSettings	SSAA shades every sample rather than every pixel, which smooths textures, but costs far more GPU time than MSAA.	SSAA는 픽셀 단위가 아니라 샘플 단위로 셰이딩해서 텍스처까지 매끄러워지지만, MSAA보다 GPU 부담이 훨씬 큽니다.	
+ShellSettings	Post-processing	후처리	
+ShellSettings	Shader	셰이더	
+ShellSettings	Put your own shaders in {}. The shader can also be changed from the pause menu while playing.	직접 준비한 셰이더는 {}에 넣어 주세요. 플레이 중 일시정지 메뉴에서도 셰이더를 바꿀 수 있습니다.	
+ShellSettings	Colour correction	색 보정	
+ShellSettings	Correct colour space	색 공간 보정	
+ShellSettings	Game colour space	게임 색 공간	
+ShellSettings	Correct gamma	감마 보정	
+ShellSettings	Game gamma	게임 감마	
+ShellSettings	2.35 (default)	2.35 (기본값)	
+ShellSettings	Graphics mods	그래픽 모드	
+ShellSettings	Enable graphics mods	그래픽 모드 사용	
+ShellSettings	Choose this game's mods from its Graphics mods tab.	이 게임의 모드는 그래픽 모드 탭에서 고를 수 있습니다.	
+ShellSettings	Choose mods for each game from its Graphics mods tab. Put your own in {}.	게임별 모드는 각 게임의 그래픽 모드 탭에서 고를 수 있습니다. 직접 만든 모드는 {}에 넣어 주세요.	
+ShellSettings	Embedded frame buffer	내장 프레임 버퍼 (EFB)	
+ShellSettings	Skip EFB access from CPU	CPU의 EFB 접근 건너뛰기	
+ShellSettings	Ignore format changes	포맷 변경 무시	
+ShellSettings	Store EFB copies to texture only	EFB 복사를 텍스처에만 저장	
+ShellSettings	Defer EFB copies to RAM	EFB의 RAM 복사 지연	
+ShellSettings	Defer EFB cache invalidation	EFB 캐시 무효화 지연	
+ShellSettings	Disable EFB VRAM copies	EFB VRAM 복사 끄기	
+ShellSettings	May result in a significant performance boost in some cases, but also may result in crashes.	경우에 따라 성능이 크게 오를 수 있지만, 충돌이 생길 수도 있습니다.	
+ShellSettings	Texture cache	텍스처 캐시	
+ShellSettings	Accuracy	정확도	
+ShellSettings	Fast	빠름	
+ShellSettings	Balanced	균형	
+ShellSettings	Safe	안전	
+ShellSettings	GPU texture decoding	GPU 텍스처 디코딩	
+ShellSettings	Fast texture sampling	빠른 텍스처 샘플링	
+ShellSettings	Save texture cache to state	상태 저장에 텍스처 캐시 포함	
+ShellSettings	Saving the texture cache makes save states larger, but keeps some games from drawing stale textures after loading one.	텍스처 캐시를 포함하면 상태 저장 파일이 커지지만, 일부 게임에서 상태를 불러온 뒤 이전 텍스처가 그려지는 문제를 막아 줍니다.	
+ShellSettings	External frame buffer	외부 프레임 버퍼 (XFB)	
+ShellSettings	Store XFB copies to texture only	XFB 복사를 텍스처에만 저장	
+ShellSettings	Immediately present XFB	XFB 즉시 표시	
+ShellSettings	Skip presenting duplicate frames	중복 프레임 표시 건너뛰기	
+ShellSettings	Other	기타	
+ShellSettings	Fast depth calculation	빠른 깊이 계산	
+ShellSettings	Disable bounding box	바운딩 박스 끄기	
+ShellSettings	Vertex rounding	버텍스 반올림	
+ShellSettings	VBI skip	VBI 건너뛰기	
+ShellSettings	Cull vertices on the CPU	CPU에서 버텍스 컬링	
+ShellSettings	Expand points and lines in the vertex shader	버텍스 셰이더에서 점과 선 확장	
+ShellSettings	Prepared	준비됨	
+ShellSettings	Not prepared	준비 안 됨	
+ShellSettings	No Lossless.dll	Lossless.dll 없음	
+ShellSettings	Copy Lossless.dll from your own copy of Lossless Scaling to {}, then prepare the shaders again.	직접 보유한 Lossless Scaling의 Lossless.dll을 {}에 복사한 다음, 셰이더를 다시 준비해 주세요.	
+ShellSettings	Reading Lossless.dll...	Lossless.dll 읽는 중...	
+ShellSettings	Compiling shader {} of {}...	셰이더 컴파일 중... ({}/{})	number
+ShellSettings	Frame generation shaders prepared.	프레임 생성 셰이더를 준비했습니다.	
+ShellSettings	Frame generation	프레임 생성	
+ShellSettings	Enable frame generation	프레임 생성 사용	
+ShellSettings	Multiplier	배수	
+ShellSettings	Flow scale	플로우 스케일	
+ShellSettings	Performance mode	성능 모드	
+ShellSettings	Frame generation raises both CPU and GPU requirements when enabled. You will need to overclock the system to get good results. Nezumiiruka's stastics counters also do not account for latency or cost from lsfg running.	프레임 생성을 켜면 CPU와 GPU 요구 사양이 모두 올라갑니다. 좋은 결과를 얻으려면 시스템 오버클럭이 필요합니다. 또한 Nezumiiruka의 통계 수치에는 lsfg 실행에 따른 지연 시간과 부하가 반영되지 않습니다.	
+ShellSettings	A lower flow scale and performance mode are both faster, at some cost to quality. Increasing the render resolution bumps the GPU workload for both it and framegen. Currently, only the Deko3D renderer supports framegen.	플로우 스케일을 낮추거나 성능 모드를 켜면 화질이 조금 떨어지는 대신 빨라집니다. 렌더링 해상도를 올리면 렌더링과 프레임 생성 모두 GPU 부하가 커집니다. 현재 프레임 생성은 Deko3D 렌더러만 지원합니다.	
+ShellSettings	Allow above 60 Hz	60Hz 초과 허용	
+ShellSettings	Most people should leave this off. It generates frames however fast the game already runs, so a 60 FPS game at 2× presents 120 frames a second, or a 30 FPS game at 4× presents 120 FPS. Only enable it if your display has been overclocked to refresh faster than 60 Hz.	대부분은 꺼 두는 것이 좋습니다. 켜면 게임의 원래 속도와 관계없이 프레임을 생성하므로, 60FPS 게임은 2×에서 초당 120프레임, 30FPS 게임은 4×에서 120FPS로 표시됩니다. 화면 주사율을 60Hz보다 높게 오버클럭한 경우에만 켜 주세요.	
+ShellSettings	Prepare shaders	셰이더 준비	
+ShellSettings	The shaders come from Lossless.dll, which you must supply from your own copy of Lossless Scaling. Place Lossless.dll at {}. Preparing them takes a few minutes and only has to be done again if the DLL changes.	셰이더는 Lossless.dll에서 가져오며, 이 파일은 직접 보유한 Lossless Scaling에서 준비해야 합니다. Lossless.dll을 {}에 넣어 주세요. 준비에는 몇 분이 걸리며, DLL이 바뀔 때만 다시 하면 됩니다.	
+ShellSettings	CPU	CPU	
+ShellSettings	CPU engine	CPU 엔진	
+ShellSettings	JIT recompiler (recommended)	JIT 리컴파일러 (권장)	
+ShellSettings	Cached interpreter (slow)	캐시 인터프리터 (느림)	
+ShellSettings	Interpreter (very slow)	인터프리터 (매우 느림)	
+ShellSettings	Dual core	듀얼 코어	
+ShellSettings	Runs the emulated GPU on its own core. Turning it off is much slower, but can fix some crashes.	에뮬레이트된 GPU를 별도 코어에서 실행합니다. 끄면 훨씬 느려지지만 일부 충돌이 해결될 수 있습니다.	
+ShellSettings	CPU clock override	CPU 클럭 변경	
+ShellSettings	Underclocking the emulated CPU can make demanding games reach full speed at the risk of slowdown inside the game itself.	에뮬레이트된 CPU를 언더클럭하면 무거운 게임도 정상 속도를 낼 수 있지만, 게임 안의 처리가 느려질 수 있습니다.	
+ShellSettings	VBI frequency override	VBI 주파수 변경	
+ShellSettings	Changes how often the console refreshes the screen, with the emulated CPU scaled to match. Games whose frame rate is tied to it run at a different frame rate, so lowering it makes them less demanding and raising it makes them smoother. Can cause crashes.	콘솔이 화면을 갱신하는 빈도를 바꾸고, 에뮬레이트된 CPU도 그에 맞춰 조정합니다. 프레임 레이트가 이 값에 묶인 게임은 프레임 레이트가 달라지므로, 낮추면 부담이 줄고 높이면 더 부드러워집니다. 충돌이 생길 수 있습니다.	
+ShellSettings	Enable MMU	MMU 사용	
+ShellSettings	Accurate CPU cache	정확한 CPU 캐시	
+ShellSettings	Enable FPRF	FPRF 사용	
+ShellSettings	Accurate NaNs	정확한 NaN	
+ShellSettings	Synchronise GPU thread	GPU 스레드 동기화	
+ShellSettings	Synchronise on idle skipping	유휴 건너뛰기 때 동기화	
+ShellSettings	Emulate disc speed	디스크 속도 에뮬레이트	
+ShellSettings	Timing	타이밍	
+ShellSettings	Correct time drift	시간 오차 보정	
+ShellSettings	Rush frame presentation	프레임 표시 앞당기기	
+ShellSettings	Smooth early presentation	앞당긴 표시 부드럽게	
+ShellSettings	Fallback region	대체 지역	
+ShellSettings	Allow mismatched region settings	지역이 맞지 않는 설정 허용	
+ShellSettings	Lets the system language and other settings stay as chosen even when they do not match the game's region.	게임의 지역과 맞지 않아도 시스템 언어 등의 설정을 고른 그대로 유지합니다.	
+ShellSettings	Clock	시계	
+ShellSettings	Use a custom date and time	날짜와 시간 직접 지정	
+ShellSettings	Otherwise the console clock follows the Switch's. The custom clock starts from the chosen time each boot.	끄면 콘솔 시계가 Switch의 시계를 따릅니다. 직접 지정한 시계는 부팅할 때마다 지정한 시간부터 시작합니다.	
+ShellSettings	DSP	DSP	
+ShellSettings	DSP emulation	DSP 에뮬레이션	
+ShellSettings	HLE (recommended)	HLE (권장)	
+ShellSettings	LLE interpreter (very slow)	LLE 인터프리터 (매우 느림)	
+ShellSettings	Output	출력	
+ShellSettings	Muted	음소거	
+ShellSettings	Volume	볼륨	
+ShellSettings	Buffer size	버퍼 크기	
+ShellSettings	Fill audio gaps	오디오 끊김 메우기	
+ShellSettings	Preserve pitch when speed changes	속도가 바뀌어도 음높이 유지	
+ShellSettings	Mute when the speed limit is off	속도 제한을 끄면 음소거	
+ShellSettings	System	시스템	
+ShellSettings	System language	시스템 언어	
+ShellSettings	English	영어	
+ShellSettings	German	독일어	
+ShellSettings	French	프랑스어	
+ShellSettings	Spanish	스페인어	
+ShellSettings	Italian	이탈리아어	
+ShellSettings	Dutch	네덜란드어	
+ShellSettings	Japanese	일본어	
+ShellSettings	Simplified Chinese	중국어 간체	
+ShellSettings	Traditional Chinese	중국어 번체	
+ShellSettings	Korean	한국어	
+ShellSettings	Skip main menu	메인 메뉴 건너뛰기	
+ShellSettings	Video mode	비디오 모드	
+ShellSettings	60 Hz in PAL games	PAL 게임에서 60Hz 사용	
+ShellSettings	Progressive scan (480p)	프로그레시브 스캔 (480p)	
+ShellSettings	Only affects games with their own 60 Hz or progressive scan mode.	자체 60Hz 모드나 프로그레시브 스캔 모드가 있는 게임에만 적용됩니다.	
+ShellSettings	Nothing	없음	
+ShellSettings	Memory card (GCI folder)	메모리 카드 (GCI 폴더)	
+ShellSettings	Memory card (raw file)	메모리 카드 (Raw 파일)	
+ShellSettings	Memory cards	메모리 카드	
+ShellSettings	Slot A	슬롯 A	
+ShellSettings	Slot B	슬롯 B	
+ShellSettings	Manage this game's saves	이 게임의 세이브 관리	
+ShellSettings	Manage memory cards	메모리 카드 관리	
+ShellSettings	Network adapter	네트워크 어댑터	
+ShellSettings	Serial port 1	시리얼 포트 1	
+ShellSettings	Broadband Adapter (built in)	브로드밴드 어댑터 (내장)	
+ShellSettings	Broadband Adapter (XLink Kai)	브로드밴드 어댑터 (XLink Kai)	
+ShellSettings	Broadband Adapter (tapserver)	브로드밴드 어댑터 (tapserver)	
+ShellSettings	Modem Adapter (tapserver)	모뎀 어댑터 (tapserver)	
+ShellSettings	DNS server	DNS 서버	
+ShellSettings	The built in adapter connects games straight to the internet through the Switch's connection.	내장 어댑터는 Switch의 인터넷 연결을 통해 게임을 바로 인터넷에 연결합니다.	
+ShellSettings	XLink Kai address	XLink Kai 주소	
+ShellSettings	The address of a computer on your network running XLink Kai.	같은 네트워크에서 XLink Kai를 실행 중인 컴퓨터의 주소입니다.	
+ShellSettings	tapserver address	tapserver 주소	
+ShellSettings	The address and port of a computer on your network running tapserver.	같은 네트워크에서 tapserver를 실행 중인 컴퓨터의 주소와 포트입니다.	
+ShellSettings	Sound	사운드	
+ShellSettings	Mono	모노	
+ShellSettings	Stereo	스테레오	
+ShellSettings	Surround	서라운드	
+ShellSettings	PAL60 mode	PAL60 모드	
+ShellSettings	Progressive scan	프로그레시브 스캔	
+ShellSettings	Screen burn-in reduction	화면 번인 방지	
+ShellSettings	Wii Remote	Wii 리모컨	
+ShellSettings	Sensor bar position	센서 바 위치	
+ShellSettings	Below the screen	화면 아래	
+ShellSettings	Above the screen	화면 위	
+ShellSettings	IR sensitivity	IR 감도	
+ShellSettings	Speaker volume	스피커 볼륨	
+ShellSettings	Low	낮음	
+ShellSettings	Maximum	최대	
+ShellSettings	Rumble	진동	
+ShellSettings	Insert SD card	SD 카드 삽입	
+ShellSettings	Allow writes to the SD card	SD 카드 쓰기 허용	
+ShellSettings	Sync with a folder	폴더와 동기화	
+ShellSettings	Packs {} into the SD card image when a game starts, and unpacks it back when the game ends.	게임을 시작할 때 {}의 내용을 SD 카드 이미지로 묶고, 게임이 끝나면 다시 폴더로 풉니다.	
+ShellSettings	Size of a new SD card	새 SD 카드 크기	
+ShellSettings	Pack the folder into the SD card	폴더를 SD 카드로 묶기	
+ShellSettings	Unpack the SD card into the folder	SD 카드를 폴더로 풀기	
+ShellSettings	SD card image	SD 카드 이미지	
+ShellSettings	Peripherals	주변기기	
+ShellSettings	Connect USB keyboard	USB 키보드 연결	
+ShellSettings	Emulate Skylanders portal	스카이랜더스 포털 에뮬레이트	
+ShellSettings	Emulate Disney Infinity base	디즈니 인피니티 베이스 에뮬레이트	
+ShellSettings	Place and remove figures from the pause menu while playing. Figure files live in {} and {}.	피규어는 플레이 중 일시정지 메뉴에서 올리거나 내릴 수 있습니다. 피규어 파일 위치: {}, {}	
+ShellSettings	Online	온라인	
+ShellSettings	Enable WiiConnect24 via WiiLink	WiiLink로 WiiConnect24 사용	
+ShellSettings	See the setup guide at https://wiilink.ca/	설정 방법은 https://wiilink.ca/ 를 참고해 주세요.	
+ShellSettings	Read the Terms of Service at https://www.wiilink24.com/tos	이용 약관은 https://www.wiilink24.com/tos 에서 확인해 주세요.	
+ShellSettings	Controllers can only be paired when not in applet mode.	컨트롤러는 애플릿 모드가 아닐 때만 연결할 수 있습니다.	
+ShellSettings	1 player connected.	플레이어 1명이 연결되었습니다.	
+ShellSettings	{} players connected.	플레이어 {}명이 연결되었습니다.	number
+ShellSettings	Remove	제거	
+ShellSettings	Change	변경	
+ShellSettings	Game Boy Advance	게임보이 어드밴스	
+ShellSettings	BIOS	BIOS	
+ShellSettings	Default location	기본 위치	
+ShellSettings	Choose a GBA BIOS (gba_bios.bin)	GBA BIOS 선택 (gba_bios.bin)	
+ShellSettings	BIOS: {}	BIOS: {}	text
+ShellSettings	The default location is {}{}.	기본 위치는 {}{}입니다.	
+ShellSettings	GBA {} cartridge	GBA {} 카트리지	number
+ShellSettings	GBA {} cartridge: {}	GBA {} 카트리지: {}	composed
+ShellSettings	None	없음	
+ShellSettings	Choose a cartridge for GBA {}	GBA {}에 넣을 카트리지 선택	number
+ShellSettings	Most link games don't require any ROM.	대부분의 연동 게임은 ROM이 없어도 됩니다.	
+ShellSettings	Keep saves next to the cartridge	세이브를 카트리지 옆에 저장	
+ShellSettings	A GBA in port N is controlled by player N's controller.	N번 포트의 GBA는 N번 플레이어의 컨트롤러로 조작합니다.	
+ShellSettings	Controllers	컨트롤러	
+ShellSettings	Change grip and order	잡는 방법/순서 변경	
+ShellSettings	Standard controller	표준 컨트롤러	
+ShellSettings	GameCube adapter	게임큐브 어댑터	
+ShellSettings	Steering wheel	스티어링 휠	
+ShellSettings	DK Bongos	DK 봉고	
+ShellSettings	GameCube controller ports	게임큐브 컨트롤러 포트	
+ShellSettings	Port {}	포트 {}	number
+ShellSettings	Port {}: treat as DK Bongos	포트 {}: DK 봉고로 인식	number
+ShellSettings	Port {} profile	포트 {} 프로필	number
+ShellSettings	The GameCube adapter passes a controller on the official adapter straight through, without a profile. Port N takes player N's GameCube controller.	게임큐브 어댑터는 정품 어댑터에 연결한 컨트롤러를 프로필 없이 그대로 전달합니다. N번 포트는 N번 플레이어의 게임큐브 컨트롤러를 사용합니다.	
+ShellSettings	Wii Remotes	Wii 리모컨	
+ShellSettings	Wii Remote {}	Wii 리모컨 {}	number
+ShellSettings	Emulated	에뮬레이트	
+ShellSettings	Wii Remote {} profile	Wii 리모컨 {} 프로필	number
+ShellSettings	Wii Remote 1 is player 1's controller, and so on. By default, HOME is right stick click and recentre pointer is on left stick click. The right stick also aims the pointer in the Wii Remote presets.	Wii 리모컨 1은 1번 플레이어의 컨트롤러이며, 나머지도 같은 순서입니다. 기본 설정에서 HOME 버튼은 오른쪽 스틱 누르기, 포인터 중앙 맞추기는 왼쪽 스틱 누르기입니다. Wii 리모컨 프리셋에서는 오른쪽 스틱으로도 포인터를 움직일 수 있습니다.	
+ShellSettings	Profiles	프로필	
+ShellSettings	{} profiles	{} 프로필	
+ShellSettings	RetroAchievements	RetroAchievements	
+ShellSettings	Create an account at retroachievements.org first.	먼저 retroachievements.org에서 계정을 만들어 주세요.	
+ShellSettings	Hardcore mode	하드코어 모드	
+ShellSettings	Enable hardcore mode	하드코어 모드 사용	
+ShellSettings	Cheats, save states, and speeds below 100% are unavailable while it is on.	켜져 있는 동안에는 치트, 상태 저장, 100% 미만의 속도를 사용할 수 없습니다.	
+ShellSettings	Unofficial achievements	비공식 도전 과제	
+ShellSettings	Encore mode	앙코르 모드	
+ShellSettings	Encore mode lets achievements you have already unlocked trigger again.	앙코르 모드에서는 이미 달성한 도전 과제도 다시 달성할 수 있습니다.	
+ShellSettings	Spectator mode	관전 모드	
+ShellSettings	Spectator mode tracks achievements without submitting anything to the site.	관전 모드에서는 사이트에 아무것도 전송하지 않고 도전 과제를 기록만 합니다.	
+ShellSettings	On-screen display	화면 표시	
+ShellSettings	Leaderboard trackers	순위표 추적 표시	
+ShellSettings	Challenge indicators	챌린지 표시	
+ShellSettings	Progress notifications	진행 상황 알림	
+ShellSettings	Unlock notifications need on-screen messages, toggleable under General.	달성 알림을 보려면 화면 메시지가 켜져 있어야 합니다. 일반 탭에서 켤 수 있습니다.	
+ShellSettings	Enable RetroAchievements and log in under Settings to see this game's achievements.	이 게임의 도전 과제를 보려면 설정에서 RetroAchievements를 켜고 로그인해 주세요.	
+ShellSettings	Cheats	치트	
+ShellSettings	Codes switched on below only run while cheats are enabled.	아래에서 켠 코드는 치트가 켜져 있을 때만 적용됩니다.	
+ShellSettings	Hardcore mode is on. Only codes approved by RetroAchievements will run.	하드코어 모드가 켜져 있습니다. RetroAchievements에서 승인한 코드만 적용됩니다.	
+ShellSettings	Not installed	설치 안 됨	
+ShellSettings	Start the Wii Menu	Wii 메뉴 시작	
+ShellSettings	Wii Menu {}	Wii 메뉴 {}	composed
+ShellSettings	vWii Menu {}	vWii 메뉴 {}	composed
+ShellSettings	Update online	온라인 업데이트	
+ShellSettings	Downloads and installs the latest Wii system software.	최신 Wii 시스템 소프트웨어를 내려받아 설치합니다.	
+ShellSettings	Titles	타이틀	
+ShellSettings	Install a WAD	WAD 설치	
+ShellSettings	WADs in the game folder can also be installed or uninstalled via their options.	게임 폴더에 있는 WAD는 각 게임의 옵션에서도 설치하거나 삭제할 수 있습니다.	
+ShellSettings	System memory	시스템 메모리	
+ShellSettings	Import a BootMii NAND backup	BootMii NAND 백업 가져오기	
+ShellSettings	Check for problems	문제 검사	
+ShellSettings	Extract certificates	인증서 추출	
+ShellSettings	Location	위치	
+ShellSettings	Saves	세이브	
+ShellSettings	Import a save	세이브 가져오기	
+ShellSettings	Export every save	모든 세이브 내보내기	
+ShellSettings	Saves are exported to {}WiiSaves.	세이브는 {}WiiSaves 폴더로 내보냅니다.	
+ShellSettings	Perform a system update	시스템 업데이트 실행	
+ShellSettings	Installed	설치됨	
+ShellSettings	Install to the Wii system memory	Wii 시스템 메모리에 설치	
+ShellSettings	Uninstall from the Wii system memory	Wii 시스템 메모리에서 삭제	
+ShellSettings	This title is not installed.	이 타이틀은 설치되어 있지 않습니다.	
+ShellSettings	Logging	로그	
+ShellSettings	Notice	알림	
+ShellSettings	Error	오류	
+ShellSettings	Warning	경고	
+ShellSettings	Info	정보	
+ShellSettings	Debug	디버그	
+ShellSettings	Verbosity	로그 수준	
+ShellSettings	Write the log to a file	로그를 파일로 기록	
+ShellSettings	Log file	로그 파일	
+ShellSettings	Overlays	오버레이	
+ShellSettings	Show rendering statistics	렌더링 통계 표시	
+ShellSettings	Show projection statistics	투영 통계 표시	
+ShellSettings	Show texture formats	텍스처 포맷 표시	
+ShellSettings	Dumping	덤프	
+ShellSettings	Dump textures	텍스처 덤프	
+ShellSettings	Dump base textures	기본 텍스처 덤프	
+ShellSettings	Dump mipmaps	밉맵 덤프	
+ShellSettings	Dump EFB targets	EFB 타깃 덤프	
+ShellSettings	Dump XFB targets	XFB 타깃 덤프	
+ShellSettings	Dumps go to {}. Dumping is slow and really should be done on PC.	덤프 파일은 {}에 저장됩니다. 덤프는 느리므로 가능하면 PC에서 하는 것이 좋습니다.	
+ShellSettings	Fastmem	Fastmem	
+ShellSettings	Turning fastmem off is much slower, but may fix a crash.	Fastmem을 끄면 훨씬 느려지지만 충돌이 해결될 수도 있습니다.	
+ShellSettings	Interpret everything	모두 인터프리터로 실행	
+ShellSettings	Interpret loads and stores	로드/스토어를 인터프리터로 실행	
+ShellSettings	Interpret lbzx	lbzx를 인터프리터로 실행	
+ShellSettings	Interpret lXz	lXz를 인터프리터로 실행	
+ShellSettings	Interpret lwz	lwz를 인터프리터로 실행	
+ShellSettings	Interpret floating-point loads and stores	부동소수점 로드/스토어를 인터프리터로 실행	
+ShellSettings	Interpret paired loads and stores	Paired 로드/스토어를 인터프리터로 실행	
+ShellSettings	Interpret floating point	부동소수점 연산을 인터프리터로 실행	
+ShellSettings	Interpret integer	정수 연산을 인터프리터로 실행	
+ShellSettings	Interpret paired singles	Paired Single을 인터프리터로 실행	
+ShellSettings	Interpret system registers	시스템 레지스터를 인터프리터로 실행	
+ShellSettings	Interpret branches	분기를 인터프리터로 실행	
+ShellSettings	Disable the register cache	레지스터 캐시 끄기	
+ShellSettings	Don't mess with these if you don't know what you are doing.	무엇인지 잘 모른다면 건드리지 마세요.	
+ShellSettings	Graphics mods are switched off. Turn them on under Enhancements.	그래픽 모드가 꺼져 있습니다. 화질 향상 탭에서 켜 주세요.	
+ShellSettings	No mods are available for this game. Put mods in {}.	이 게임에 쓸 수 있는 모드가 없습니다. 모드는 {}에 넣어 주세요.	
+ShellSettings	{}{}By {}.	{}{}제작: {}	
+ShellSettings	Changes take effect the next time the game starts.	변경 사항은 다음에 게임을 시작할 때 적용됩니다.	
+ShellSettings	Version	버전	
+ShellSettings	Build	빌드	
+ShellSettings	Standard	일반	
+ShellSettings	Revision	리비전	
+ShellSettings	Branch	브랜치	
+ShellSettings	Build ID	빌드 ID	
+ShellSettings	Updates	업데이트	
+ShellSettings	Check for updates	업데이트 확인	
+ShellSettings	Release notes	릴리스 노트	
+ShellSettings	Check for updates on startup	시작할 때 업데이트 확인	
+ShellSettings	Update channel	업데이트 채널	
+ShellSettings	Stable	정식	
+ShellSettings	Beta	베타	
+ShellSettings	Update build	업데이트 빌드	
+ShellSettings	The Vulkan build adds the Vulkan video backend alongside deko3d. Deko3d is more  performant and is what should be used unless an issue is found.	Vulkan 빌드에는 deko3d와 함께 Vulkan 비디오 백엔드가 들어 있습니다. deko3d가 더 빠르므로, 문제가 없다면 deko3d를 사용하는 것이 좋습니다.	
+ShellSettings	Firmware	펌웨어	
+ShellSettings	Memory	메모리	
+ShellSettings	{} of {} MiB in use	{} / {} MiB 사용 중	number
+ShellSettings	Folders	폴더	
+ShellSettings	User folder	사용자 폴더	
+ShellSettings	GC game folder	게임큐브 게임 폴더	
+ShellSettings	Wii game folder	Wii 게임 폴더	
+ShellSettings	Game folder	게임 폴더	
+ShellSettings	USB drive	USB 드라이브	
+ShellSettings	Custom covers	사용자 커버	
+ShellSettings	Riivolution	Riivolution	
+ShellSettings	Licence	라이선스	
+ShellSettings	Nezumiiruka is a port of the Dolphin emulator, licensed under the GNU GPL version 2 or later. The menus use borealis, licensed under the Apache License 2.0. USB loading support is provided by libusbhsfs, licensed under the GNU GPL version 2 or later. Frame generation support is provided by LSFG-NX, which is licensed under the GNU GPL version 3 or later.	Nezumiiruka는 Dolphin 에뮬레이터를 이식한 프로그램으로, GNU GPL 버전 2 이상으로 배포됩니다. 메뉴는 Apache License 2.0으로 배포되는 borealis를 사용합니다. USB 불러오기 기능은 GNU GPL 버전 2 이상으로 배포되는 libusbhsfs가 제공합니다. 프레임 생성 기능은 GNU GPL 버전 3 이상으로 배포되는 LSFG-NX가 제공합니다.	
+ShellSettings	Choose the game folder	게임 폴더 선택	composed
+ShellSettings	Choose the gC game folder	게임큐브 게임 폴더 선택	composed
+ShellSettings	Choose the wii game folder	Wii 게임 폴더 선택	composed
+ShellSettings	Game folder: {}	게임 폴더: {}	composed
+ShellSettings	GC game folder: {}	게임큐브 게임 폴더: {}	composed
+ShellSettings	Wii game folder: {}	Wii 게임 폴더: {}	composed
+ShellSettings	Use default	기본값 사용	
+ShellSettings	Games	게임	
+ShellSettings	Separate GameCube and Wii folders	게임큐브와 Wii 폴더 분리	
+ShellSettings	Folders are searched recursively.	하위 폴더까지 검색합니다.	
+ShellSettings	USB game folder	USB 게임 폴더	
+ShellSettings	Whole drive	드라이브 전체	
+ShellSettings	The folder(s) searched on every USB drive. Leave empty to search the whole drive.	모든 USB 드라이브에서 검색할 폴더입니다. 비워 두면 드라이브 전체를 검색합니다.	
+ShellSettings	Sort by	정렬 기준	
+ShellSettings	Title	제목	
+ShellSettings	Time played	플레이 시간	
+ShellSettings	File name	파일 이름	
+ShellSettings	Use the built-in list of game names	내장 게임 이름 목록 사용	
+ShellSettings	Shows each game's full name from Dolphin's database, rather than the shortened name stored on the disc.	디스크에 저장된 짧은 이름 대신 Dolphin 데이터베이스의 전체 게임 이름을 표시합니다.	
+ShellSettings	Covers	커버	
+ShellSettings	Download covers from GameTDB	GameTDB에서 커버 내려받기	
+ShellSettings	Covers are fetched while the game list is open. To use your own, put a PNG named <file name>.cover.png next to the game.	커버는 게임 목록이 열려 있는 동안 내려받습니다. 직접 만든 커버를 쓰려면 <파일 이름>.cover.png 이름의 PNG 파일을 게임 옆에 두세요.	
+ShellSettings	Maintenance	관리	
+ShellSettings	Rebuild the game list	게임 목록 다시 만들기	
+ShellSettings	Clears cached titles and covers	캐시된 제목과 커버를 지웁니다	
+ShellSettings	Forget every cached game and cover? They will be read and downloaded again.	캐시된 게임과 커버를 모두 지우시겠습니까? 다시 읽고 내려받게 됩니다.	
+ShellSettings	Rebuild	다시 만들기	
+ShellSettings	The game list will be rebuilt.	게임 목록을 다시 만듭니다.	
+ShellSettings	Nothing enabled	켠 항목 없음	
+ShellSettings	1 option enabled	옵션 1개 켜짐	
+ShellSettings	{} options enabled	옵션 {}개 켜짐	number
+ShellSettings	No patches found for this game. Copy a mod's files into {} the way they would go on the root of an SD card so that its XML ends up in {}.	이 게임의 패치가 없습니다. 모드 파일을 SD 카드 루트에 넣을 때와 같은 구조로 {}에 복사해서, XML 파일이 {}에 들어가도록 해 주세요.	
+ShellSettings	Play with Riivolution patches	Riivolution 패치를 적용해 플레이	
+ShellSettings	Disabled	사용 안 함	
+ShellSettings	Play	플레이	
+ShellSettings	Game	게임	
+ShellSettings	Country	국가	
+ShellSettings	Maker	제작사	
+ShellSettings	Internal name	내부 이름	
+ShellSettings	Apploader date	Apploader 날짜	
+ShellSettings	General	일반	
+ShellSettings	Graphics	그래픽	
+ShellSettings	Enhancements	화질 향상	
+ShellSettings	Graphics hacks	그래픽 핵	
+ShellSettings	Emulation	에뮬레이션	
+ShellSettings	Audio	오디오	
+ShellSettings	Wii	Wii	
+ShellSettings	Controls	조작	
+ShellSettings	Achievements	도전 과제	
+ShellSettings	Wii system	Wii 시스템	
+ShellSettings	Game list	게임 목록	
+ShellSettings	Debugging	디버깅	
+ShellSettings	About	정보	
+ShellSettings	Settings	설정	
+ShellSettings	Information	정보	
+ShellSettings	Reset to defaults	기본값으로 초기화	
+ShellSettings	Remove every setting this game overrides?	이 게임에서 바꾼 설정을 모두 지우시겠습니까?	
+ShellSettings	Reset	리셋	
+ShellSettings	This game now follows the global settings.	이제 이 게임은 전체 설정을 따릅니다.	
+
+# --- ShellSystem ---
+ShellSystem	{}\n\nPress B to cancel.	{}\n\nB 버튼을 누르면 취소합니다.	pattern
+ShellSystem	Stopping once the current step finishes...	현재 단계가 끝나면 멈춥니다...	
+ShellSystem	{} Check the log for details.	{} 자세한 내용은 로그를 확인해 주세요.	pattern
+ShellSystem	The emulated Wii has been updated.	에뮬레이트된 Wii를 업데이트했습니다.	
+ShellSystem	The emulated Wii is already up to date.	에뮬레이트된 Wii가 이미 최신 상태입니다.	
+ShellSystem	Could not download update information. Check your internet connection and try again.	업데이트 정보를 내려받지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.	
+ShellSystem	Could not download the update files from Nintendo's servers.\n\nAtmosphere's default DNS settings block Nintendo domains, which prevents online updates. Instead, use a Wii disc ("Perform a system update" in its game options) or import a BootMii NAND backup from a real Wii.	닌텐도 서버에서 업데이트 파일을 내려받지 못했습니다.\n\nAtmosphere의 기본 DNS 설정은 닌텐도 도메인을 차단하기 때문에 온라인 업데이트를 할 수 없습니다. 대신 Wii 디스크(게임 옵션의 "시스템 업데이트 실행")를 사용하거나, 실제 Wii에서 만든 BootMii NAND 백업을 가져와 주세요.	
+ShellSystem	Could not install an update to the Wii system memory.	Wii 시스템 메모리에 업데이트를 설치하지 못했습니다.	
+ShellSystem	Could not install an update to the Wii system memory.\n\n{}	Wii 시스템 메모리에 업데이트를 설치하지 못했습니다.\n\n{}	pattern
+ShellSystem	The update was cancelled. Finishing it is strongly recommended to avoid a mix of system software versions.	업데이트를 취소했습니다. 시스템 소프트웨어 버전이 섞이지 않도록 업데이트를 끝까지 진행하는 것을 강력히 권장합니다.	
+ShellSystem	This disc's region does not match the console's. To avoid breaking the Wii Menu, it cannot be used to update the emulated console.	이 디스크의 지역이 콘솔과 다릅니다. Wii 메뉴가 망가지지 않도록 이 디스크로는 에뮬레이트된 콘솔을 업데이트할 수 없습니다.	
+ShellSystem	This disc does not contain any usable update data.	이 디스크에는 사용할 수 있는 업데이트 데이터가 없습니다.	
+ShellSystem	The update failed.	업데이트에 실패했습니다.	
+ShellSystem	Updating the system software...\n\n{} of {} titles done.\n\nPress B to cancel.	시스템 소프트웨어 업데이트 중...\n\n타이틀 {}/{}개 완료\n\nB 버튼을 누르면 취소합니다.	number
+ShellSystem	Connect to the internet and update the emulated Wii's system software? This can take a while.	인터넷에 연결해서 에뮬레이트된 Wii의 시스템 소프트웨어를 업데이트하시겠습니까? 시간이 걸릴 수 있습니다.	
+ShellSystem	Update	업데이트	
+ShellSystem	Connecting to the update server...	업데이트 서버에 연결하는 중...	
+ShellSystem	The {} part holds {} blocks ({} KiB), out of an allowed {} blocks ({} KiB).	{} 영역: {}블록 ({} KiB) 사용 중 / 허용량 {}블록 ({} KiB)	
+ShellSystem	user	사용자	
+ShellSystem	system	시스템	
+ShellSystem	{}\n\nThe user part holds {} blocks ({} KiB), out of an allowed {} blocks ({} KiB).\nThe system part holds {} blocks ({} KiB), out of an allowed {} blocks ({} KiB).	{}\n\n사용자 영역: {}블록 ({} KiB) 사용 중 / 허용량 {}블록 ({} KiB)\n시스템 영역: {}블록 ({} KiB) 사용 중 / 허용량 {}블록 ({} KiB)	pattern
+ShellSystem	Repairing the Wii system memory...	Wii 시스템 메모리를 복구하는 중...	
+ShellSystem	The Wii system memory has been repaired.	Wii 시스템 메모리를 복구했습니다.	
+ShellSystem	The Wii system memory could not be repaired. Back up your data and start again from a fresh NAND.	Wii 시스템 메모리를 복구하지 못했습니다. 데이터를 백업한 뒤 새 NAND로 다시 시작해 주세요.	
+ShellSystem	The Wii system memory holds more data than allowed. Wii software may behave incorrectly or refuse to save.	Wii 시스템 메모리에 허용량보다 많은 데이터가 들어 있습니다. Wii 소프트웨어가 오작동하거나 저장하지 못할 수 있습니다.	
+ShellSystem	No problems were found.	문제가 발견되지 않았습니다.	
+ShellSystem	Problems were found in the Wii system memory.	Wii 시스템 메모리에서 문제가 발견되었습니다.	
+ShellSystem	Problems were found in the Wii system memory. Repairing it removes these titles, along with their saves:\n{}\n\nThey can be reinstalled afterwards.	Wii 시스템 메모리에서 문제가 발견되었습니다. 복구하면 아래 타이틀과 그 세이브 데이터가 삭제됩니다:\n{}\n\n삭제된 타이틀은 나중에 다시 설치할 수 있습니다.	pattern
+ShellSystem	{}\nand {} more	{}\n외 {}개	pattern
+ShellSystem	Repair	복구	
+ShellSystem	Reading the NAND backup...	NAND 백업을 읽는 중...	
+ShellSystem	{} the NAND backup... {}%\n\nPress B to cancel.	NAND 백업 {} 중... {}%\n\nB 버튼을 누르면 취소합니다.	
+ShellSystem	Reading	읽기	
+ShellSystem	Extracting	추출	
+ShellSystem	The NAND backup could not be imported.\n\n{}	NAND 백업을 가져오지 못했습니다.\n\n{}	pattern
+ShellSystem	The import was cancelled. The Wii system memory may be incomplete.	가져오기를 취소했습니다. Wii 시스템 메모리가 불완전한 상태일 수 있습니다.	
+ShellSystem	The NAND backup has been imported.	NAND 백업을 가져왔습니다.	
+ShellSystem	This file does not look like a BootMii NAND backup.	이 파일은 BootMii NAND 백업이 아닌 것 같습니다.	
+ShellSystem	Choose the keys for this NAND backup (keys.bin)	이 NAND 백업의 키 선택 (keys.bin)	
+ShellSystem	The save has been imported.	세이브를 가져왔습니다.	
+ShellSystem	This save file is corrupted or is not a Wii save.	세이브 파일이 손상되었거나 Wii 세이브가 아닙니다.	
+ShellSystem	The game this save belongs to is not installed, so the save cannot be imported. Start the game once and try again.	이 세이브의 게임이 설치되어 있지 않아 가져올 수 없습니다. 게임을 한 번 실행한 뒤 다시 시도해 주세요.	
+ShellSystem	The import was cancelled.	가져오기를 취소했습니다.	
+ShellSystem	The save could not be imported.	세이브를 가져오지 못했습니다.	
+ShellSystem	The save could not be imported.\n\n{}	세이브를 가져오지 못했습니다.\n\n{}	pattern
+ShellSystem	Importing the save...	세이브를 가져오는 중...	
+ShellSystem	A save for this game already exists. Replace it?	이 게임의 세이브가 이미 있습니다. 바꾸시겠습니까?	
+ShellSystem	Replace	바꾸기	
+ShellSystem	Installing to the Wii system memory...	Wii 시스템 메모리에 설치하는 중...	
+ShellSystem	The title has been installed to the Wii system memory.	타이틀을 Wii 시스템 메모리에 설치했습니다.	
+ShellSystem	The title could not be installed.	타이틀을 설치하지 못했습니다.	
+ShellSystem	The title could not be installed.\n\n{}	타이틀을 설치하지 못했습니다.\n\n{}	pattern
+ShellSystem	Choose a WAD to install	설치할 WAD 선택	
+ShellSystem	Remove the installed copy of this title from the Wii system memory? Its save data is kept.	Wii 시스템 메모리에 설치된 이 타이틀을 삭제하시겠습니까? 세이브 데이터는 그대로 남습니다.	
+ShellSystem	Uninstall	삭제	
+ShellSystem	Uninstalling...	삭제하는 중...	
+ShellSystem	The title has been removed from the Wii system memory.	Wii 시스템 메모리에서 타이틀을 삭제했습니다.	
+ShellSystem	The title could not be removed.	타이틀을 삭제하지 못했습니다.	
+ShellSystem	The title could not be removed.\n\n{}	타이틀을 삭제하지 못했습니다.\n\n{}	pattern
+ShellSystem	United States	미국	
+ShellSystem	Console region	콘솔 지역	
+ShellSystem	Update the emulated Wii's system software from this disc?	이 디스크로 에뮬레이트된 Wii의 시스템 소프트웨어를 업데이트하시겠습니까?	
+ShellSystem	Reading the update from the disc...	디스크에서 업데이트를 읽는 중...	
+ShellSystem	Importing a NAND backup merges it over the current Wii system memory, replacing any channels and saves that exist in both. This cannot be undone.	NAND 백업을 가져오면 현재 Wii 시스템 메모리에 합쳐서 덮어쓰며, 양쪽에 모두 있는 채널과 세이브는 백업의 것으로 바뀝니다. 되돌릴 수 없습니다.	
+ShellSystem	Continue	계속	
+ShellSystem	Choose a BootMii NAND backup (nand.bin)	BootMii NAND 백업 선택 (nand.bin)	
+ShellSystem	Checking the Wii system memory...	Wii 시스템 메모리를 검사하는 중...	
+ShellSystem	Extracting certificates...	인증서를 추출하는 중...	
+ShellSystem	The certificates have been extracted from the Wii system memory.	Wii 시스템 메모리에서 인증서를 추출했습니다.	
+ShellSystem	The certificates could not be extracted. Install or update the system software first.	인증서를 추출하지 못했습니다. 먼저 시스템 소프트웨어를 설치하거나 업데이트해 주세요.	
+ShellSystem	The certificates could not be extracted. Install or update the system software first.\n\n{}	인증서를 추출하지 못했습니다. 먼저 시스템 소프트웨어를 설치하거나 업데이트해 주세요.\n\n{}	pattern
+ShellSystem	Choose a Wii save (data.bin)	Wii 세이브 선택 (data.bin)	
+ShellSystem	Exporting saves...	세이브를 내보내는 중...	
+ShellSystem	Exported 1 save to {}	{}에 세이브 1개를 내보냈습니다	
+ShellSystem	Exported {} saves to {}	{1}에 세이브 {0}개를 내보냈습니다	number
+ShellSystem	Replace everything on the SD card image with the contents of {}?	SD 카드 이미지의 내용을 모두 {}의 내용으로 바꾸시겠습니까?	
+ShellSystem	Pack	묶기	
+ShellSystem	Packing the SD card...	SD 카드로 묶는 중...	
+ShellSystem	Could not pack the SD card.	SD 카드로 묶지 못했습니다.	
+ShellSystem	Could not pack the SD card.\n\n{}	SD 카드로 묶지 못했습니다.\n\n{}	pattern
+ShellSystem	The SD card has been packed.	SD 카드로 묶었습니다.	
+ShellSystem	Replace everything in {} with the contents of the SD card image?	{}의 내용을 모두 SD 카드 이미지의 내용으로 바꾸시겠습니까?	
+ShellSystem	Unpack	풀기	
+ShellSystem	Unpacking the SD card...	SD 카드를 폴더로 푸는 중...	
+ShellSystem	Could not unpack the SD card.	SD 카드를 폴더로 풀지 못했습니다.	
+ShellSystem	Could not unpack the SD card.\n\n{}	SD 카드를 폴더로 풀지 못했습니다.\n\n{}	pattern
+ShellSystem	The SD card has been unpacked.	SD 카드를 폴더로 풀었습니다.	
+
+# --- ShellMemoryCards ---
+ShellMemoryCards	1 block	1 블록	
+ShellMemoryCards	{} blocks	{} 블록	number
+ShellMemoryCards	1 save	세이브 1개	
+ShellMemoryCards	{} saves	세이브 {}개	number
+ShellMemoryCards	There is not enough free space on the card.	카드에 빈 공간이 부족합니다.	
+ShellMemoryCards	The card cannot hold any more saves.	카드에 세이브를 더 넣을 수 없습니다.	
+ShellMemoryCards	The save could not be written.	세이브를 쓰지 못했습니다.	
+ShellMemoryCards	Card	카드	
+ShellMemoryCards	No memory card is inserted in {}. Choose one on the GameCube settings page.	{}에 메모리 카드가 꽂혀 있지 않습니다. 게임큐브 설정 페이지에서 선택해 주세요.	
+ShellMemoryCards	Type	종류	
+ShellMemoryCards	GCI folder	GCI 폴더	
+ShellMemoryCards	Raw file	Raw 파일	
+ShellMemoryCards	Free space	남은 공간	
+ShellMemoryCards	{} blocks of {} blocks	{} / {} 블록	pattern
+ShellMemoryCards	1 block of {} blocks	1 / {} 블록	pattern
+ShellMemoryCards	This card could not be read.	이 카드를 읽을 수 없습니다.	
+ShellMemoryCards	Format the card	카드 포맷	
+ShellMemoryCards	Manage	관리	
+ShellMemoryCards	Export these saves	이 세이브 내보내기	
+ShellMemoryCards	Delete every save	모든 세이브 삭제	
+ShellMemoryCards	Saves are exported to {} as GCI files. GCS and SAV files can be imported as well.	세이브는 GCI 파일로 {}에 내보냅니다. GCS, SAV 파일도 가져올 수 있습니다.	
+ShellMemoryCards	This card is empty.	카드가 비어 있습니다.	
+ShellMemoryCards	This game has no saves on this card.	이 카드에 이 게임의 세이브가 없습니다.	
+ShellMemoryCards	Copy to {}	{}에 복사	
+ShellMemoryCards	Export	내보내기	
+ShellMemoryCards	Copied to {}.	{}에 복사했습니다.	
+ShellMemoryCards	{} already has this save. Replace it?	{}에 이미 이 세이브가 있습니다. 바꾸시겠습니까?	
+ShellMemoryCards	Exported to {}	{}에 내보냈습니다	
+ShellMemoryCards	The save could not be exported.	세이브를 내보내지 못했습니다.	
+ShellMemoryCards	Exported {} to {}	{1}에 {0}를 내보냈습니다	
+ShellMemoryCards	Delete "{}" from {}? This cannot be undone.	{1}에서 "{0}" 세이브를 삭제하시겠습니까? 되돌릴 수 없습니다.	
+ShellMemoryCards	The save could not be deleted.	세이브를 삭제하지 못했습니다.	
+ShellMemoryCards	Choose a GameCube save	게임큐브 세이브 선택	
+ShellMemoryCards	The file is either not a GameCube save or is damaged.	게임큐브 세이브가 아니거나 손상된 파일입니다.	
+ShellMemoryCards	Imported to {}.	{}에 가져왔습니다.	
+ShellMemoryCards	This card already has this save. Replace it?	이 카드에 이미 같은 세이브가 있습니다. 바꾸시겠습니까?	
+ShellMemoryCards	Delete every save in {}? This cannot be undone.	{}의 세이브를 모두 삭제하시겠습니까? 되돌릴 수 없습니다.	
+ShellMemoryCards	Format the card in {}? Everything on it will be erased.	{}의 카드를 포맷하시겠습니까? 카드의 모든 내용이 지워집니다.	
+ShellMemoryCards	The card is now empty.	카드를 비웠습니다.	
+ShellMemoryCards	The card could not be erased.	카드를 지우지 못했습니다.	
+ShellMemoryCards	Saves – {}	세이브 – {}	text
+
+# --- ShellCheats ---
+ShellCheats	Unnamed	이름 없음	
+ShellCheats	by {}	작성자: {}	
+ShellCheats	...and {} more lines	...외 {}줄	
+ShellCheats	Download Gecko codes	Gecko 코드 내려받기	
+ShellCheats	Codes already in the list are kept as they are.	목록에 이미 있는 코드는 그대로 둡니다.	
+ShellCheats	Switch every cheat off	모든 치트 끄기	
+ShellCheats	Gecko codes	Gecko 코드	
+ShellCheats	Action Replay codes	액션 리플레이 코드	
+ShellCheats	Patches	패치	
+ShellCheats	1 code	코드 1개	
+ShellCheats	{} codes	코드 {}개	number
+ShellCheats	1 on	1개 켜짐	
+ShellCheats	{} on	{}개 켜짐	number
+ShellCheats	None yet. Download them above or add them to the game's INI by hand.	아직 없습니다. 위에서 내려받거나 게임의 INI 파일에 직접 추가해 주세요.	
+ShellCheats	Details	자세히	
+ShellCheats	Close	닫기	
+ShellCheats	Downloading Gecko codes...	Gecko 코드를 내려받는 중...	
+ShellCheats	Downloaded {} codes. All were already present.	코드 {}개를 내려받았습니다. 모두 이미 있는 코드입니다.	number
+ShellCheats	Downloaded {} codes, {} of them new.	코드 {}개를 내려받았습니다. 그중 {}개가 새 코드입니다.	number
+
+# --- CheatsSwitch ---
+CheatsSwitch	This game has no ID to look its codes up by.	이 게임에는 코드를 찾는 데 쓸 ID가 없습니다.	
+CheatsSwitch	Could not download Gecko codes. Check your internet connection or try again later.	Gecko 코드를 내려받지 못했습니다. 인터넷 연결을 확인하거나 나중에 다시 시도해 주세요.	
+CheatsSwitch	Could not download Gecko codes. Check your internet connection or try again later.\n\nThe server responded with HTTP {}.	Gecko 코드를 내려받지 못했습니다. 인터넷 연결을 확인하거나 나중에 다시 시도해 주세요.\n\n서버 응답: HTTP {}	pattern
+CheatsSwitch	The code server has no Gecko codes for this game.	코드 서버에 이 게임의 Gecko 코드가 없습니다.	
+
+# --- ShellAchievements ---
+ShellAchievements	The saved login has expired	저장된 로그인 정보가 만료되었습니다	
+ShellAchievements	Wrong username or password	사용자 이름 또는 비밀번호가 틀렸습니다	
+ShellAchievements	No internet connection	인터넷에 연결되어 있지 않습니다	
+ShellAchievements	Server error	서버 오류	
+ShellAchievements	RetroAchievements password	RetroAchievements 비밀번호	
+ShellAchievements	Enable RetroAchievements	RetroAchievements 사용	
+ShellAchievements	Account	계정	
+ShellAchievements	Username	사용자 이름	
+ShellAchievements	Not set	설정 안 됨	
+ShellAchievements	RetroAchievements username	RetroAchievements 사용자 이름	
+ShellAchievements	Log in	로그인	
+ShellAchievements	Log out	로그아웃	
+ShellAchievements	Enter your username first.	먼저 사용자 이름을 입력해 주세요.	
+ShellAchievements	Log out of RetroAchievements?	RetroAchievements에서 로그아웃하시겠습니까?	
+ShellAchievements	Logged in as {}.	{} 계정으로 로그인했습니다.	
+ShellAchievements	Logging in...	로그인하는 중...	
+ShellAchievements	Not logged in	로그인 안 됨	
+ShellAchievements	{} ({} points)	{} ({}점)	
+ShellAchievements	This game could not be identified.	이 게임을 식별할 수 없습니다.	
+ShellAchievements	Could not build the request.	요청을 만들지 못했습니다.	
+ShellAchievements	Could not reach RetroAchievements.	RetroAchievements에 연결할 수 없습니다.	
+ShellAchievements	RetroAchievements could not find this game.	RetroAchievements에서 이 게임을 찾을 수 없습니다.	
+ShellAchievements	RetroAchievements does not recognise this version of the game.	RetroAchievements에서 이 버전의 게임을 인식하지 못합니다.	
+ShellAchievements	Could not fetch your unlocked achievements.	달성한 도전 과제를 가져오지 못했습니다.	
+ShellAchievements	Fetching achievements...	도전 과제를 가져오는 중...	
+ShellAchievements	This game has no achievements yet.	이 게임에는 아직 도전 과제가 없습니다.	
+ShellAchievements	{} of {} achievements unlocked, worth {} of {} points.	도전 과제 {}/{}개 달성 ({}/{}점)	
+ShellAchievements	1 point	1점	
+ShellAchievements	{} points	{}점	number
+ShellAchievements	Unlocked in hardcore	하드코어로 달성	
+ShellAchievements	Unlocked	달성	
+ShellAchievements	Unofficial	비공식	
+
+# --- ShellUpdater ---
+ShellUpdater	This release has no notes.	이 릴리스에는 노트가 없습니다.	
+ShellUpdater	{} is installed and will be used from the next launch.	{} 설치 완료. 다음 실행부터 적용됩니다.	
+ShellUpdater	{} is installed. Restart now?	{} 설치 완료. 지금 다시 시작하시겠습니까?	
+ShellUpdater	Later	나중에	
+ShellUpdater	Restart	다시 시작	
+ShellUpdater	Downloading {}...	{} 내려받는 중...	
+ShellUpdater	Cancelling...	취소하는 중...	
+ShellUpdater	{}\n\n{:.1f} of {:.1f} MiB ({}%)\n\nPress B to cancel.	{}\n\n{} / {} MiB ({}%)\n\nB 버튼을 누르면 취소합니다.	
+ShellUpdater	The update was cancelled.	업데이트를 취소했습니다.	
+ShellUpdater	Nezumiiruka could not be updated.\n\n{}	Nezumiiruka를 업데이트하지 못했습니다.\n\n{}	
+ShellUpdater	{} is available as a {}. You have {}{}.	{} {} 버전이 나왔습니다. 현재 버전: {}{}	
+ShellUpdater	pre-release	프리릴리스	
+ShellUpdater	release	정식	
+ShellUpdater	Skip	건너뛰기	
+ShellUpdater	Could not fetch the release notes.\n\n{}	릴리스 노트를 가져오지 못했습니다.\n\n{}	
+ShellUpdater	GitHub lists no notes for Nezumiiruka {}.	GitHub에 Nezumiiruka {}의 릴리스 노트가 없습니다.	
+ShellUpdater	Could not check for updates.\n\n{}	업데이트를 확인하지 못했습니다.\n\n{}	
+ShellUpdater	Nezumiiruka {} is up to date.	Nezumiiruka {}: 최신 버전입니다.	
+ShellUpdater	An update is already being installed.	이미 업데이트를 설치하는 중입니다.	
+ShellUpdater	Nezumiiruka is already checking for updates.	이미 업데이트를 확인하는 중입니다.	
+ShellUpdater	Nezumiiruka has been updated from {} to {}.	Nezumiiruka 업데이트 완료: {} → {}	
+ShellUpdater	Checking for updates...	업데이트를 확인하는 중...	
+ShellUpdater	Fetching the release notes...	릴리스 노트를 가져오는 중...	
+
+# --- UpdaterSwitch ---
+UpdaterSwitch	The check was cancelled.	확인을 취소했습니다.	
+UpdaterSwitch	GitHub replied with HTTP {}.	GitHub 응답: HTTP {}	
+UpdaterSwitch	Could not reach GitHub. Check your internet connection.	GitHub에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.	
+UpdaterSwitch	GitHub returned unreadable release data.	GitHub에서 읽을 수 없는 릴리스 정보를 받았습니다.	
+UpdaterSwitch	GitHub lists no Vulkan build of Nezumiiruka that can be installed.	GitHub에 설치할 수 있는 Nezumiiruka Vulkan 빌드가 없습니다.	
+UpdaterSwitch	GitHub lists no release of Nezumiiruka that can be installed.	GitHub에 설치할 수 있는 Nezumiiruka 릴리스가 없습니다.	
+UpdaterSwitch	Could not find the running copy of Nezumiiruka.	실행 중인 Nezumiiruka 파일을 찾을 수 없습니다.	
+UpdaterSwitch	The download failed. Check your internet connection.	내려받지 못했습니다. 인터넷 연결을 확인해 주세요.	
+UpdaterSwitch	The download is incomplete.	내려받은 파일이 불완전합니다.	
+UpdaterSwitch	The download is corrupt.	내려받은 파일이 손상되었습니다.	
+UpdaterSwitch	The download is not a Switch homebrew application.	내려받은 파일이 Switch 홈브류 앱이 아닙니다.	
+UpdaterSwitch	Could not write the update to the SD card.	업데이트를 SD 카드에 쓰지 못했습니다.	
+
+# --- PauseMenu ---
+PauseMenu	Jan	1월	
+PauseMenu	Feb	2월	
+PauseMenu	Mar	3월	
+PauseMenu	Apr	4월	
+PauseMenu	May	5월	
+PauseMenu	Jun	6월	
+PauseMenu	Jul	7월	
+PauseMenu	Aug	8월	
+PauseMenu	Sep	9월	
+PauseMenu	Oct	10월	
+PauseMenu	Nov	11월	
+PauseMenu	Dec	12월	
+PauseMenu	{} {} {}, {:02}:{:02}	{2}년 {1} {0}일 {3}:{4}	
+PauseMenu	Saved	저장됨	
+PauseMenu	Paused	일시정지	
+PauseMenu	Save state	상태 저장	
+PauseMenu	Load state	상태 불러오기	
+PauseMenu	Change disc	디스크 교체	
+PauseMenu	Figures	피규어	
+PauseMenu	Choose a game	게임 선택	
+PauseMenu	Create a figure	피규어 만들기	
+PauseMenu	Resume	계속하기	
+PauseMenu	Select	선택	
+PauseMenu	Not in hardcore mode	하드코어 모드에서는 불가	
+PauseMenu	Off for this game	이 게임에서는 꺼짐	
+PauseMenu	Looking for the other discs...	다른 디스크를 찾는 중...	
+PauseMenu	Take screenshot	스크린샷 찍기	
+PauseMenu	Capture profile	성능 프로파일 기록	
+PauseMenu	Stop profile capture	성능 프로파일 기록 중지	
+PauseMenu	Reset the game? Anything you have not saved will be lost.	게임을 리셋하시겠습니까? 저장하지 않은 진행 상황은 사라집니다.	
+PauseMenu	Quit to game list	게임 목록으로 나가기	
+PauseMenu	Quit to the game list? Anything you have not saved will be lost.	게임 목록으로 나가시겠습니까? 저장하지 않은 진행 상황은 사라집니다.	
+PauseMenu	Quit	나가기	
+PauseMenu	Slot {}	슬롯 {}	number
+PauseMenu	Empty	비어 있음	
+PauseMenu	Saving to slot {}…	{}번 슬롯에 저장하는 중…	number
+PauseMenu	Saved to slot {}.	{}번 슬롯에 저장했습니다.	number
+PauseMenu	Overwrite	덮어쓰기	
+PauseMenu	Overwrite slot {}? It was saved on {}.	{}번 슬롯을 덮어쓰시겠습니까? {}에 저장한 상태입니다.	
+PauseMenu	Loading slot {}...	{}번 슬롯을 불러오는 중...	number
+PauseMenu	Undo	되돌리기	
+PauseMenu	Undo last load	마지막 불러오기 취소	
+PauseMenu	Nothing to undo	되돌릴 내용 없음	
+PauseMenu	Undoing the last load...	마지막 불러오기를 취소하는 중...	
+PauseMenu	Load overwritten state	덮어쓴 상태 불러오기	
+PauseMenu	Loading the overwritten state...	덮어쓴 상태를 불러오는 중...	
+PauseMenu	This game	이 게임	
+PauseMenu	Post-processing shader	후처리 셰이더	
+PauseMenu	Prepare it from the game list	게임 목록의 설정에서 준비해 주세요	
+PauseMenu	All games	모든 게임	
+PauseMenu	GameCube controllers	게임큐브 컨트롤러	
+PauseMenu	Reset GBA {}	GBA {} 리셋	number
+PauseMenu	Screens	화면	
+PauseMenu	Hidden	숨김	
+PauseMenu	Position	위치	
+PauseMenu	Top left	왼쪽 위	
+PauseMenu	Top right	오른쪽 위	
+PauseMenu	Bottom left	왼쪽 아래	
+PauseMenu	Bottom right	오른쪽 아래	
+PauseMenu	No emulated controllers are connected.	연결된 에뮬레이트 컨트롤러가 없습니다.	
+PauseMenu	No cheats yet. Download them from the game list.	아직 치트가 없습니다. 게임 목록에서 내려받아 주세요.	
+PauseMenu	Could not read the profile "{}".	"{}" 프로필을 읽지 못했습니다.	
+PauseMenu	Disc {}	디스크 {}	number
+PauseMenu	No other discs of this game are in the game list.	게임 목록에 이 게임의 다른 디스크가 없습니다.	
+PauseMenu	Portal slot {}	포털 슬롯 {}	number
+PauseMenu	Looking for figures...	피규어를 찾는 중...	
+PauseMenu	Skylanders portal	스카이랜더스 포털	
+PauseMenu	Disney Infinity base	디즈니 인피니티 베이스	
+PauseMenu	Remove the figure	피규어 내리기	
+PauseMenu	Figure removed.	피규어를 내렸습니다.	
+PauseMenu	Create a new figure	새 피규어 만들기	
+PauseMenu	Your figures	내 피규어	
+PauseMenu	Placed {}.	피규어를 올렸습니다: {}	
+PauseMenu	No figure files found.	피규어 파일이 없습니다.	
+PauseMenu	Creating {}...	{} 만드는 중...	
+PauseMenu	Created and placed {}.	피규어를 만들어 올렸습니다: {}	
+PauseMenu	No figures fit this slot.	이 슬롯에 맞는 피규어가 없습니다.	
+PauseMenu	Changes take effect straight away.	변경 사항은 바로 적용됩니다.	
+PauseMenu	Profiles are created and edited from the game list.	프로필은 게임 목록의 설정에서 만들고 편집합니다.	
+PauseMenu	Changes take effect when you leave this page.	변경 사항은 이 페이지를 나갈 때 적용됩니다.	
+PauseMenu	Figures stay in place until you remove them or quit the game.	피규어는 직접 내리거나 게임을 종료할 때까지 그대로 있습니다.	
+PauseMenu	Figure files are read from {}.	피규어 파일 위치: {}	
+PauseMenu	Creates a new, blank figure file.	빈 피규어 파일을 새로 만듭니다.	
+
+# --- PerformanceOverlay ---
+PerformanceOverlay	Performance overlay: off	성능 오버레이: 끔	
+PerformanceOverlay	Performance overlay: stats	성능 오버레이: 통계	
+PerformanceOverlay	Performance overlay: stats + graphs	성능 오버레이: 통계 + 그래프	
+
+# --- Figures ---
+Figures	Unknown (ID {}, variant {})	알 수 없음 (ID {}, 변형 {})	
+Figures	Play set or power disc	플레이 세트 또는 파워 디스크	
+Figures	Power disc 2	파워 디스크 2	
+Figures	Power disc 3	파워 디스크 3	
+Figures	Player 1	플레이어 1	
+Figures	Player 1 ability 1	플레이어 1 능력 1	
+Figures	Player 1 ability 2	플레이어 1 능력 2	
+Figures	Player 2	플레이어 2	
+Figures	Player 2 ability 1	플레이어 2 능력 1	
+Figures	Player 2 ability 2	플레이어 2 능력 2	
+Figures	Could not open the figure. It may already be on the portal.	피규어를 열지 못했습니다. 이미 포털에 올라가 있을 수 있습니다.	
+Figures	The figure file is too small.	피규어 파일이 너무 작습니다.	
+Figures	The portal could not take the figure.	포털에 피규어를 올리지 못했습니다.	
+Figures	Could not create the figure file.	피규어 파일을 만들지 못했습니다.	
+Figures	Could not open the figure. It may already be on the base.	피규어를 열지 못했습니다. 이미 베이스에 올라가 있을 수 있습니다.	
+
+# --- ShellControls ---
+ShellControls	Plus	+ 버튼	
+ShellControls	Minus	- 버튼	
+ShellControls	Left stick press	왼쪽 스틱 누르기	
+ShellControls	Right stick press	오른쪽 스틱 누르기	
+ShellControls	D-pad up	방향 버튼 위	
+ShellControls	D-pad down	방향 버튼 아래	
+ShellControls	D-pad left	방향 버튼 왼쪽	
+ShellControls	D-pad right	방향 버튼 오른쪽	
+ShellControls	Left stick up	왼쪽 스틱 위	
+ShellControls	Left stick down	왼쪽 스틱 아래	
+ShellControls	Left stick left	왼쪽 스틱 왼쪽	
+ShellControls	Left stick right	왼쪽 스틱 오른쪽	
+ShellControls	Right stick up	오른쪽 스틱 위	
+ShellControls	Right stick down	오른쪽 스틱 아래	
+ShellControls	Right stick left	오른쪽 스틱 왼쪽	
+ShellControls	Right stick right	오른쪽 스틱 오른쪽	
+ShellControls	GameCube L, analogue	게임큐브 L (아날로그)	
+ShellControls	GameCube R, analogue	게임큐브 R (아날로그)	
+ShellControls	Sideways Joy-Con, right button	가로 Joy-Con 오른쪽 버튼	
+ShellControls	Sideways Joy-Con, bottom button	가로 Joy-Con 아래쪽 버튼	
+ShellControls	Sideways Joy-Con, left button	가로 Joy-Con 왼쪽 버튼	
+ShellControls	Sideways Joy-Con, top button	가로 Joy-Con 위쪽 버튼	
+ShellControls	Sideways Joy-Con, Plus or Minus	가로 Joy-Con +/- 버튼	
+ShellControls	Sideways Joy-Con, stick press	가로 Joy-Con 스틱 누르기	
+ShellControls	Sideways Joy-Con, stick up	가로 Joy-Con 스틱 위	
+ShellControls	Sideways Joy-Con, stick down	가로 Joy-Con 스틱 아래	
+ShellControls	Sideways Joy-Con, stick left	가로 Joy-Con 스틱 왼쪽	
+ShellControls	Sideways Joy-Con, stick right	가로 Joy-Con 스틱 오른쪽	
+ShellControls	Touch screen press	터치스크린 터치	
+ShellControls	Both motors	양쪽 진동 모터	
+ShellControls	Left motor	왼쪽 진동 모터	
+ShellControls	Right motor	오른쪽 진동 모터	
+ShellControls	Left stick	왼쪽 스틱	
+ShellControls	Right stick	오른쪽 스틱	
+ShellControls	D-pad	방향 버튼	
+ShellControls	D-pad or left stick	방향 버튼 또는 왼쪽 스틱	
+ShellControls	Touch screen	터치스크린	
+ShellControls	Right Joy-Con or whole controller	오른쪽 Joy-Con 또는 컨트롤러 전체	
+ShellControls	Left Joy-Con	왼쪽 Joy-Con	
+ShellControls	Sideways Joy-Con	가로 Joy-Con	
+ShellControls	Unbound	할당 안 됨	
+ShellControls	 or 	 또는 	
+ShellControls	Press a button or move a stick for\n{}\n\n{}	아래 항목에 쓸 버튼을 누르거나 스틱을 움직여 주세요\n{}\n\n{}	
+ShellControls	Could not save {}.	{} 저장에 실패했습니다.	
+ShellControls	Reset every binding and setting in {} to {}?	{}의 모든 할당과 설정을 프리셋 {}의 값으로 리셋하시겠습니까?	
+ShellControls	Pointer	포인터	
+ShellControls	Motion pointer	모션 포인터	
+ShellControls	Orientation hotkeys	방향 전환 단축키	
+ShellControls	Use	사용	
+ShellControls	Only for Triforce games.	Triforce 게임 전용입니다.	
+ShellControls	Toggle flips the Wii Remote between sideways or upright and its usual orientation every press. Holds flip it only while the button is held.	토글은 누를 때마다 Wii 리모컨을 가로 또는 세로 방향과 원래 방향 사이에서 바꿉니다. 홀드는 버튼을 누르고 있는 동안에만 바꿉니다.	
+ShellControls	Strength	세기	
+ShellControls	Motion	모션	
+ShellControls	{}: Motion	{}: 모션	
+ShellControls	Motion sensor	모션 센서	
+ShellControls	Either Joy-Con can drive motion when paired. Sideways Joy-Con is for a single Joy-Con held on its side.	Joy-Con 2개를 함께 쓰면 어느 쪽으로든 모션 조작을 할 수 있습니다. 가로 Joy-Con은 Joy-Con 1개를 가로로 잡았을 때 사용합니다.	
+ShellControls	Extension	확장 기기	
+ShellControls	Choose	선택	
+ShellControls	Clear	지우기	
+ShellControls	Add alternative	대체 입력 추가	
+ShellControls	Reset to preset	프리셋으로 리셋	
+ShellControls	New profile	새 프로필	
+ShellControls	Presets	프리셋	
+ShellControls	Preset	프리셋	
+ShellControls	Copy	복사	
+ShellControls	Presets cannot be changed. Make a copy to edit?	프리셋은 바꿀 수 없습니다. 복사본을 만들어 편집하시겠습니까?	
+ShellControls	Your profiles	내 프로필	
+ShellControls	None yet. Choose New profile, or copy a preset.	아직 없습니다. 새 프로필을 만들거나 프리셋을 복사해 주세요.	
+ShellControls	Duplicate	복제	
+ShellControls	Rename	이름 바꾸기	
+ShellControls	Choose which profile each {} uses on the Controls page.	각 {}에 쓸 프로필은 조작 페이지에서 고를 수 있습니다.	
+ShellControls	Profile name	프로필 이름	
+ShellControls	The keyboard could not be opened.	키보드를 열 수 없습니다.	
+ShellControls	Start from	기반 프리셋	
+ShellControls	Could not create {}.	{} 만들기에 실패했습니다.	
+ShellControls	Could not rename {}.	{} 이름 바꾸기에 실패했습니다.	
+ShellControls	Delete {}? Anything using it goes back to the default layout.	{} 프로필을 삭제하시겠습니까? 이 프로필을 쓰던 곳은 기본 배치로 돌아갑니다.	
+ShellControls	Could not delete {}.	{} 삭제에 실패했습니다.	
+
+# --- ControllerProfiles ---
+ControllerProfiles	GameCube controller	게임큐브 컨트롤러	
+ControllerProfiles	Sideways Wii Remote	가로 Wii 리모컨	
+ControllerProfiles	Wii Remote and Nunchuk	Wii 리모컨 + 눈차크	
+ControllerProfiles	Classic Controller	클래식 컨트롤러	
+ControllerProfiles	Real Wii Remote	실제 Wii 리모컨	
+ControllerProfiles	Real Wii Remote and Nunchuk	실제 Wii 리모컨 + 눈차크	
+ControllerProfiles	Switch - GameCube controller	Switch - 게임큐브 컨트롤러	composed
+ControllerProfiles	Switch - Wii Remote	Switch - Wii 리모컨	composed
+ControllerProfiles	Switch - Sideways Wii Remote	Switch - 가로 Wii 리모컨	composed
+ControllerProfiles	Switch - Sideways Joy-Con	Switch - 가로 Joy-Con	composed
+ControllerProfiles	Switch - Wii Remote and Nunchuk	Switch - Wii 리모컨 + 눈차크	composed
+ControllerProfiles	Switch - Classic Controller	Switch - 클래식 컨트롤러	composed
+ControllerProfiles	Switch - Real Wii Remote	Switch - 실제 Wii 리모컨	composed
+ControllerProfiles	Switch - Real Wii Remote and Nunchuk	Switch - 실제 Wii 리모컨 + 눈차크	composed
+ControllerProfiles	Profile names cannot be empty or start or end with a space.	프로필 이름은 비워 둘 수 없고, 공백으로 시작하거나 끝날 수 없습니다.	
+ControllerProfiles	Profile names cannot contain / \\ : * ? " < > or |.	프로필 이름에는 / \\ : * ? " < > | 문자를 쓸 수 없습니다.	
+ControllerProfiles	Names starting with "{}" are kept for presets.	"{}"로 시작하는 이름은 프리셋 전용입니다.	
+ControllerProfiles	There is already a profile called "{}".	"{}" 프로필이 이미 있습니다.	
+
+# --- InputCommon ---
+InputCommon	Buttons	버튼	
+InputCommon	Control Stick	컨트롤 스틱	
+InputCommon	C Stick	C 스틱	
+InputCommon	D-Pad	방향 버튼	
+InputCommon	Triggers	트리거	
+InputCommon	Microphone	마이크	
+InputCommon	Test	테스트	
+InputCommon	Service	서비스	
+InputCommon	Coin	코인	
+InputCommon	L-Analog	L 아날로그	
+InputCommon	R-Analog	R 아날로그	
+InputCommon	Button	버튼	
+InputCommon	Motor	모터	
+InputCommon	Always Connected	항상 연결	
+InputCommon	Point	포인터	
+InputCommon	Shake	흔들기	
+InputCommon	Tilt	기울이기	
+InputCommon	Swing	휘두르기	
+InputCommon	Point (Passthrough)	포인터 (패스스루)	
+InputCommon	Accelerometer	가속도 센서	
+InputCommon	Gyroscope	자이로 센서	
+InputCommon	Hotkeys	단축키	
+InputCommon	Sideways Toggle	가로 토글	
+InputCommon	Upright Toggle	세로 토글	
+InputCommon	Sideways Hold	가로 홀드	
+InputCommon	Upright Hold	세로 홀드	
+InputCommon	Attach MotionPlus	모션플러스 연결	
+InputCommon	Speaker Pan	스피커 패닝	
+InputCommon	Battery	배터리	
+InputCommon	Upright Wii Remote	세로 Wii 리모컨	
+InputCommon	Horizontal FOV	수평 시야각	
+InputCommon	Vertical FOV	수직 시야각	
+InputCommon	Nunchuk	눈차크	
+InputCommon	Guitar	기타	
+InputCommon	Drum Kit	드럼 키트	
+InputCommon	DJ Turntable	DJ 턴테이블	
+InputCommon	uDraw GameTablet	uDraw 게임태블릿	
+InputCommon	Drawsome Tablet	Drawsome 태블릿	
+InputCommon	Taiko Drum	태고 드럼	
+InputCommon	Shinkansen Controller	신칸센 컨트롤러	
+InputCommon	Stick	스틱	
+InputCommon	Left Stick	왼쪽 스틱	
+InputCommon	Right Stick	오른쪽 스틱	
+InputCommon	Frets	프렛	
+InputCommon	Strum	스트럼	
+InputCommon	Whammy	와미 바	
+InputCommon	Bar	바	
+InputCommon	Slider Bar	슬라이더 바	
+InputCommon	Pads	패드	
+InputCommon	Red	빨강	
+InputCommon	Yellow	노랑	
+InputCommon	Blue	파랑	
+InputCommon	Orange	주황	
+InputCommon	Green	초록	
+InputCommon	Bass	베이스	
+InputCommon	Hit Strength	타격 세기	
+InputCommon	Euphoria	유포리아	
+InputCommon	Left Table	왼쪽 턴테이블	
+InputCommon	Right Table	오른쪽 턴테이블	
+InputCommon	Effect	이펙트	
+InputCommon	Crossfade	크로스페이드	
+InputCommon	Green Left	초록 (왼쪽)	
+InputCommon	Red Left	빨강 (왼쪽)	
+InputCommon	Blue Left	파랑 (왼쪽)	
+InputCommon	Green Right	초록 (오른쪽)	
+InputCommon	Red Right	빨강 (오른쪽)	
+InputCommon	Blue Right	파랑 (오른쪽)	
+InputCommon	Stylus	스타일러스	
+InputCommon	Touch	터치	
+InputCommon	Pressure	압력	
+InputCommon	Lift	들기	
+InputCommon	Rocker Up	로커 위	
+InputCommon	Rocker Down	로커 아래	
+InputCommon	Center	가운데	
+InputCommon	Rim	테두리	
+InputCommon	Levers	레버	
+InputCommon	Light	조명	
+InputCommon	Doors Locked	문 잠김	
+InputCommon	Up	위	
+InputCommon	Down	아래	
+InputCommon	Forward	앞	
+InputCommon	Backward	뒤	
+InputCommon	Modifier	보조 입력	
+InputCommon	Hide	숨기기	
+InputCommon	Recenter	중앙 맞추기	
+InputCommon	Relative Input Hold	상대 입력 유지	
+InputCommon	Vertical Offset	세로 오프셋	
+InputCommon	Total Yaw	전체 요	
+InputCommon	Total Pitch	전체 피치	
+InputCommon	Relative Input	상대 입력	
+InputCommon	Auto-Hide	자동 숨기기	
+InputCommon	Enabled	사용	
+InputCommon	Virtual Notches	가상 노치	
+InputCommon	Dead Zone	데드존	
+InputCommon	Gate Size	게이트 크기	
+InputCommon	Distance	거리	
+InputCommon	Speed	속도	
+InputCommon	Return Speed	복귀 속도	
+InputCommon	Angle	각도	
+InputCommon	Intensity	강도	
+InputCommon	Frequency	주파수	
+InputCommon	Accelerometer Influence	가속도 센서 영향	
+InputCommon	Calibration Period	보정 시간	
+InputCommon	Threshold	임곗값	
+InputCommon	Velocity	각속도	
+InputCommon	Pitch Up	피치 위	
+InputCommon	Pitch Down	피치 아래	
+InputCommon	Roll Left	롤 왼쪽	
+InputCommon	Roll Right	롤 오른쪽	
+InputCommon	Yaw Left	요 왼쪽	
+InputCommon	Yaw Right	요 오른쪽	
+InputCommon	{}: on	{}: 켬	text
+InputCommon	{}: off	{}: 끔	text
+
+# --- OSD ---
+OSD	Saved State to {}	상태 저장 완료: {}	
+OSD	Loaded State from {}	상태 불러오기 완료: {}	
+OSD	Saving State...	상태를 저장하는 중...	
+OSD	Decompressing State...	상태 압축을 푸는 중...	
+OSD	State not found	상태 파일이 없습니다	
+OSD	State doesn't exist	상태 파일이 없습니다	
+OSD	The savestate could not be loaded	상태를 불러오지 못했습니다	
+OSD	Failed to create state file	상태 파일을 만들지 못했습니다	
+OSD	Failed to write state file	상태 파일을 쓰지 못했습니다	
+OSD	This savestate was created using an incompatible version of Dolphin	호환되지 않는 버전의 Dolphin에서 만든 상태 파일입니다	
+OSD	Loading savestates is disabled in RetroAchievements hardcore mode	RetroAchievements 하드코어 모드에서는 상태를 불러올 수 없습니다	
+OSD	Wii Remote {} connected	Wii 리모컨 {} 연결됨	number
+OSD	Wii Remote {} disconnected	Wii 리모컨 {} 연결 끊김	number
+OSD	Wii Remote {} connected from emulated software	Wii 리모컨 {} 연결됨 (소프트웨어)	number
+OSD	Wii Remote {} disconnected by emulated software	Wii 리모컨 {} 연결 끊김 (소프트웨어)	number
+OSD	Changing discs automatically...	디스크를 자동으로 교체하는 중...	
+OSD	Screenshot saved to {}	스크린샷 저장 완료: {}	composed
+OSD	Video config changed, reloading shaders.	비디오 설정이 바뀌어 셰이더를 다시 불러옵니다.	
+OSD	Texture Dumping is enabled. This will reduce performance.	텍스처 덤프가 켜져 있습니다. 성능이 떨어질 수 있습니다.	
+OSD	Preloading '{}' custom textures for '{}'	'{1}'의 사용자 텍스처 {0}개를 미리 불러오는 중	
+OSD	Found '{}' custom textures for '{}'	'{1}'의 사용자 텍스처 {0}개를 찾았습니다	
+OSD	Incompatible ROM state in GBA{}. Aborting load state.	GBA{}의 ROM 상태가 호환되지 않아 상태 불러오기를 중단합니다.	number
+OSD	You have {}/{} achievements worth {}/{} points	도전 과제 {}/{}개 달성 ({}/{}점)	number
+OSD	{} achievements unsupported	지원되지 않는 도전 과제 {}개	number
+OSD	Hardcore mode is {}	하드코어 모드: {}	
+OSD	Leaderboard submissions are {}	순위표 기록 제출: {}	
+OSD	ON	켬	
+OSD	OFF	끔	
+OSD	Unlocked: {} ({})	달성: {} ({}점)	
+OSD	Congratulations, {}! You have {} {}	{0}님, 축하합니다! {2} {1}!	
+OSD	mastered	마스터	
+OSD	completed	클리어	
+OSD	Local achievement; not submitted to site.	로컬 도전 과제라서 사이트에 제출하지 않았습니다.	
+OSD	Modified achievement; not submitted to site.	수정된 도전 과제라서 사이트에 제출하지 않았습니다.	
+OSD	Achievement not submitted to site.	도전 과제를 사이트에 제출하지 않았습니다.	
+OSD	Attempting leaderboard: {} - {}	순위표 도전: {} - {}	
+OSD	Failed leaderboard: {}	순위표 도전 실패: {}	
+OSD	Scored {} on leaderboard: {}	순위표 {1}: {0}	
+OSD	Achievements are not supported for this title.	이 타이틀은 도전 과제를 지원하지 않습니다.	
+OSD	Failed to load achievements for this title.	이 타이틀의 도전 과제를 불러오지 못했습니다.	
+OSD	Disable hardcore mode to enable this code.	이 코드를 쓰려면 하드코어 모드를 꺼 주세요.	
+OSD	Unsupported media change; disabling achievements.	지원되지 않는 디스크 교체라서 도전 과제를 끕니다.	
