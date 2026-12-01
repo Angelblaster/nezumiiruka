@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - ko-v1.1.1
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
 
 concurrency:
@@ -54,6 +56,9 @@ jobs:
             'refs/tags/2606:refs/tags/2606'
           git describe --always --long --dirty
 
+      - name: Check the translation table
+        run: python3 Tools/switch-translation/tsvtool.py check
+
       - name: Restore ccache
         uses: actions/cache@v4
         with:
@@ -76,6 +81,11 @@ jobs:
           ccache -z || true
           cmake --build build/switch --target nezumiiruka_nro -j$(nproc)
           ccache -s || true
+
+      - name: Verify the NRO
+        run: |
+          python3 Tools/switch-translation/verify_nro.py build/switch/Binaries/nezumiiruka.nro \
+            --expect translations/ko.tsv=Languages/switch/ko.tsv
 
       - name: Package
         run: |

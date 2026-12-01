@@ -42,6 +42,7 @@
 #include "Common/Version.h"
 #include "Core/AchievementManager.h"
 #include "Core/Config/AchievementSettings.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 
 namespace Shell
 {
@@ -78,7 +79,7 @@ std::optional<std::string> AskForPassword()
     return std::nullopt;
 
   swkbdConfigMakePresetPassword(&config);
-  swkbdConfigSetHeaderText(&config, "RetroAchievements password");
+  swkbdConfigSetHeaderText(&config, SwitchTranslation::Tr("RetroAchievements password").c_str());
   swkbdConfigSetStringLenMax(&config, 128);
 
   char buffer[0x100] = {};
@@ -631,7 +632,7 @@ private:
       if (achievements.sets.size() > 1)
       {
         auto* header = new brls::Header();
-        header->setTitle(set.title);
+        header->setTitle(SwitchTranslation::Verbatim(set.title));
         header->setMarginTop(24);
         addView(header);
       }
@@ -661,7 +662,7 @@ private:
     row->addView(text);
 
     auto* title = new brls::Label();
-    title->setText(achievement.title);
+    title->setText(SwitchTranslation::Verbatim(achievement.title));
     title->setFontSize(20);
     title->setTextColor(ThemeColour(achievement.unlocked ? "brls/text" : "brls/text_disabled"));
     text->addView(title);
@@ -669,21 +670,22 @@ private:
     if (!achievement.description.empty())
     {
       auto* description = new brls::Label();
-      description->setText(achievement.description);
+      description->setText(SwitchTranslation::Verbatim(achievement.description));
       description->setFontSize(16);
       description->setTextColor(ThemeColour("brls/header/subtitle"));
       description->setMarginTop(4);
       text->addView(description);
     }
 
-    std::string state = achievement.points == 1 ? std::string("1 point") :
-                                                  fmt::format("{} points", achievement.points);
+    std::string state = SwitchTranslation::Tr(achievement.points == 1 ?
+                                                  std::string("1 point") :
+                                                  fmt::format("{} points", achievement.points));
     if (achievement.hardcore)
-      state += " · Unlocked in hardcore";
+      state += " · " + SwitchTranslation::Tr("Unlocked in hardcore");
     else if (achievement.unlocked)
-      state += " · Unlocked";
+      state += " · " + SwitchTranslation::Tr("Unlocked");
     if (achievement.unofficial)
-      state += " · Unofficial";
+      state += " · " + SwitchTranslation::Tr("Unofficial");
 
     auto* detail = new brls::Label();
     detail->setText(state);

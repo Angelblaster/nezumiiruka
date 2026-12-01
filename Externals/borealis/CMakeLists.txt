@@ -46,14 +46,41 @@ list(APPEND _brls_sources "${_brls_extern}/nanovg/nanovg.c")
 set_source_files_properties("${_brls_extern}/nanovg/nanovg.c" PROPERTIES
   COMPILE_DEFINITIONS STB_IMAGE_STATIC)
 
-# Every piece of text borealis draws goes through Label::setText. Compile a copy of label.cpp whose
-# setText first passes the text through brls::g_label_text_filter, which the Switch frontend points
-# at its UI translation table (DolphinSwitch/TranslationSwitch.cpp). The submodule stays untouched.
-set(_label_src "${_brls}/lib/views/label.cpp")
-list(REMOVE_ITEM _brls_sources "${_label_src}")
-file(READ "${_label_src}" _label_code)
-set(_label_hook_old "void Label::setText(const std::string& text)\n{\n")
-set(_label_hook_new [=[
+# UI translation hooks (DolphinSwitch/TranslationSwitch.cpp). Copies of the borealis sources below
+# are compiled in place of the originals, with the text they display first passed through
+# brls::g_label_text_filter. The submodule itself stays untouched.
+function(brls_patch_source relative)
+  set(_src "${_brls}/${relative}")
+  get_filename_component(_name "${relative}" NAME_WE)
+  set(_out "${CMAKE_CURRENT_BINARY_DIR}/patched/${_name}.cpp")
+  file(READ "${_src}" _code)
+  # The remaining arguments are pairs of text to find and its replacement. ARGV<n> is used rather
+  # than ARGN, which would split the C++ code at its semicolons.
+  math(EXPR _last "${ARGC} - 1")
+  foreach(_i RANGE 1 ${_last} 2)
+    math(EXPR _j "${_i} + 1")
+    set(_old "${ARGV${_i}}")
+    set(_new "${ARGV${_j}}")
+    string(FIND "${_code}" "${_old}" _pos)
+    if(_pos EQUAL -1)
+      message(FATAL_ERROR "${relative} changed; update the translation hook in "
+                          "${CMAKE_CURRENT_FUNCTION_LIST_FILE}")
+    endif()
+    string(REPLACE "${_old}" "${_new}" _code "${_code}")
+  endforeach()
+  file(WRITE "${_out}.tmp" "${_code}")
+  configure_file("${_out}.tmp" "${_out}" COPYONLY)
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_src}")
+  set(_sources ${_brls_sources})
+  list(REMOVE_ITEM _sources "${_src}")
+  list(APPEND _sources "${_out}")
+  set(_brls_sources ${_sources} PARENT_SCOPE)
+endfunction()
+
+# Every piece of text borealis draws goes through Label::setText.
+brls_patch_source(lib/views/label.cpp
+  "void Label::setText(const std::string& text)\n{\n"
+  [=[
 std::string (*g_label_text_filter)(const std::string&) = nullptr;
 
 void Label::setText(const std::string& unfiltered_text)
@@ -61,17 +88,23 @@ void Label::setText(const std::string& unfiltered_text)
     const std::string text =
         g_label_text_filter ? g_label_text_filter(unfiltered_text) : unfiltered_text;
 ]=])
-string(FIND "${_label_code}" "${_label_hook_old}" _label_hook_pos)
-if(_label_hook_pos EQUAL -1)
-  message(FATAL_ERROR "borealis Label::setText changed; update the translation hook in "
-                      "${CMAKE_CURRENT_LIST_FILE}")
-endif()
-string(REPLACE "${_label_hook_old}" "${_label_hook_new}" _label_code "${_label_code}")
-file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp.tmp" "${_label_code}")
-configure_file("${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp.tmp"
-               "${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp" COPYONLY)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_label_src}")
-list(APPEND _brls_sources "${CMAKE_CURRENT_BINARY_DIR}/label_filtered.cpp")
+
+# The header and sub text of the system keyboard.
+brls_patch_source(lib/platforms/switch/switch_ime.cpp
+  "static SwkbdConfig createSwkbdBaseConfig("
+  [=[
+extern std::string (*g_label_text_filter)(const std::string&);
+
+static SwkbdConfig createSwkbdBaseConfig(]=]
+  "    swkbdConfigMakePresetDefault(&config);\n"
+  [=[
+    swkbdConfigMakePresetDefault(&config);
+    if (g_label_text_filter)
+    {
+        headerText = g_label_text_filter(headerText);
+        subText    = g_label_text_filter(subText);
+    }
+]=])
 
 add_library(borealis STATIC ${_brls_sources})
 target_include_directories(borealis PUBLIC

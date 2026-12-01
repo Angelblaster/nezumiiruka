@@ -37,6 +37,7 @@
 #include "DolphinSwitch/GBAOverlaySwitch.h"
 #endif
 #include "DolphinSwitch/SettingsSwitch.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "InputCommon/ControllerEmu/ControllerEmu.h"
 #include "InputCommon/ControllerInterface/ControllerInterface.h"
 #include "InputCommon/InputConfig.h"
@@ -113,8 +114,9 @@ std::string FormatSlotTime(u64 unix_ms)
   if (R_FAILED(timeToCalendarTimeWithMyRule(unix_ms / 1000, &calendar, &info)))
     return "Saved";
 
-  return fmt::format("{} {} {}, {:02}:{:02}", calendar.day, MONTHS[(calendar.month + 11) % 12],
-                     calendar.year, calendar.hour, calendar.minute);
+  return SwitchTranslation::Format("{} {} {}, {:02}:{:02}", calendar.day,
+                                   SwitchTranslation::Tr(MONTHS[(calendar.month + 11) % 12]),
+                                   calendar.year, calendar.hour, calendar.minute);
 }
 
 float TextWidth(ImFont* font, float size, const std::string& text)
@@ -272,6 +274,8 @@ PauseMenu::PauseMenu(Core::System& system, std::string disc_path,
     m_have_shared_fonts =
         R_SUCCEEDED(plGetSharedFontByType(&m_standard_font, PlSharedFontType_Standard)) &&
         R_SUCCEEDED(plGetSharedFontByType(&m_extended_font, PlSharedFontType_NintendoExt));
+    m_have_korean_font = m_have_shared_fonts && SwitchTranslation::IsActive() &&
+                         R_SUCCEEDED(plGetSharedFontByType(&m_korean_font, PlSharedFontType_KO));
   }
 
   VideoCommon::OnScreenUI::SetHostUICallback([this] {
@@ -1064,7 +1068,8 @@ std::vector<PauseMenu::Row> PauseMenu::BuildCheats()
     for (size_t i = 0; i < codes.size(); ++i)
     {
       Row row{.kind = RowKind::Choice,
-              .label = codes[i].name.empty() ? std::string("Unnamed") : codes[i].name,
+              .label = codes[i].name.empty() ? std::string("Unnamed") :
+                                               SwitchTranslation::Verbatim(codes[i].name),
               .value = codes[i].enabled ? "On" : "Off"};
       row.change = [this, &codes, i](int) {
         codes[i].enabled = !codes[i].enabled;
@@ -1393,8 +1398,8 @@ void PauseMenu::Publish()
     if (view.title.empty())
       view.title = config.GetGameID();
 
-    view.page_title = GetPageTitle();
-    view.status = m_status;
+    view.page_title = SwitchTranslation::Tr(GetPageTitle());
+    view.status = SwitchTranslation::Tr(m_status);
 
     const PageId page = CurrentPage().id;
     if (page == PageId::Confirm && m_confirmation)
@@ -1414,9 +1419,14 @@ void PauseMenu::Publish()
     else if (page == PageId::FigureCharacters)
       view.message = "Creates a new, blank figure file.";
 
+    view.message = SwitchTranslation::Tr(view.message);
+
     view.rows.reserve(m_rows.size());
     for (const Row& row : m_rows)
-      view.rows.push_back(ViewRow{row.kind, row.label, row.value, row.enabled});
+    {
+      view.rows.push_back(ViewRow{row.kind, SwitchTranslation::Tr(row.label),
+                                  SwitchTranslation::Tr(row.value), row.enabled});
+    }
 
     view.selected = CurrentPage().selected;
     view.first_visible = CurrentPage().first_visible;
@@ -1460,6 +1470,13 @@ ImFont* PauseMenu::GetFont()
       if (m_font)
       {
         font_config.MergeMode = true;
+        // Hangul for the translated menu. Merged before the extended font so that Latin text
+        // keeps coming from the standard font and button icons from the extended one.
+        if (m_have_korean_font)
+        {
+          atlas->AddFontFromMemoryTTF(m_korean_font.address, static_cast<int>(m_korean_font.size),
+                                      0.0f, &font_config);
+        }
         atlas->AddFontFromMemoryTTF(m_extended_font.address, static_cast<int>(m_extended_font.size),
                                     0.0f, &font_config);
       }
@@ -1617,8 +1634,12 @@ void PauseMenu::Draw()
   draw->AddLine({left, y}, {right, y}, DIVIDER_COLOUR, scale);
   y += 14.0f * scale;
 
+  const std::string select = SwitchTranslation::Tr("Select");
+  const std::string back = SwitchTranslation::Tr("Back");
+  const std::string resume = SwitchTranslation::Tr("Resume");
   const std::string hints =
-      m_font ? " Select     Back     Resume" : "A Select    B Back    + Resume";
+      m_font ? fmt::format("\ue0e0 {}    \ue0e1 {}    \ue0ef {}", select, back, resume) :
+               fmt::format("A {}    B {}    + {}", select, back, resume);
   const float hints_width = TextWidth(font, footer_size, hints);
   draw->AddText(font, footer_size, {right - hints_width, y}, DIM_TEXT_COLOUR, hints.c_str());
 

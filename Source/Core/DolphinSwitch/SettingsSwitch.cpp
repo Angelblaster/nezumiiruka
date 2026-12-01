@@ -56,6 +56,7 @@ const Info<UpdateBuild> SWITCH_UPDATE_BUILD{{System::Main, "Switch", "UpdateBuil
 #endif
 const Info<std::string> SWITCH_SKIPPED_UPDATE{{System::Main, "Switch", "SkippedUpdate"}, ""};
 const Info<std::string> SWITCH_LAST_RUN_VERSION{{System::Main, "Switch", "LastRunVersion"}, ""};
+const Info<std::string> SWITCH_UI_LANGUAGE{{System::Main, "Switch", "Language"}, "ko"};
 const Info<GBAScreens> SWITCH_GBA_SCREENS{{System::Main, "Switch", "GBAScreens"},
                                           GBAScreens::Small};
 const Info<GBAScreenCorner> SWITCH_GBA_SCREEN_CORNER{{System::Main, "Switch", "GBAScreenCorner"},

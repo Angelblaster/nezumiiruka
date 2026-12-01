@@ -89,6 +89,8 @@ extern const Info<UpdateChannel> SWITCH_UPDATE_CHANNEL;
 extern const Info<UpdateBuild> SWITCH_UPDATE_BUILD;
 extern const Info<std::string> SWITCH_SKIPPED_UPDATE;
 extern const Info<std::string> SWITCH_LAST_RUN_VERSION;
+// UI language: "ko" (Korean) or "en" (the English source text).
+extern const Info<std::string> SWITCH_UI_LANGUAGE;
 extern const Info<GBAScreens> SWITCH_GBA_SCREENS;
 extern const Info<GBAScreenCorner> SWITCH_GBA_SCREEN_CORNER;
 }  // namespace Config

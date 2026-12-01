@@ -229,6 +229,8 @@ private:
   bool m_have_shared_fonts = false;
   PlFontData m_standard_font{};
   PlFontData m_extended_font{};
+  bool m_have_korean_font = false;
+  PlFontData m_korean_font{};
   ImGuiContext* m_font_context = nullptr;
   ImFont* m_font = nullptr;
 };

@@ -13,6 +13,7 @@
 #include "Common/CommonPaths.h"
 #include "Common/FileUtil.h"
 #include "Common/StringUtil.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "DolphinSwitch/UsbStorageSwitch.h"
 #include "UICommon/UICommon.h"
 
@@ -173,8 +174,9 @@ private:
 
     for (const File::FSTEntry& file : files)
     {
-      brls::View* cell = AddCell(file.virtualName, UICommon::FormatSize(file.size),
-                                 [this, path = directory + file.virtualName] { Choose(path); });
+      brls::View* cell =
+          AddCell(SwitchTranslation::Verbatim(file.virtualName), UICommon::FormatSize(file.size),
+                  [this, path = directory + file.virtualName] { Choose(path); });
       if (focus == nullptr)
         focus = cell;
     }
