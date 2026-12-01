@@ -1,0 +1,90 @@
+name: Build nezumiiruka.nro (Korean)
+
+on:
+  push:
+    branches:
+      - ko-v1.1.1
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: nezumiiruka.nro (deko3d)
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    timeout-minutes: 300
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 3G
+      CCACHE_COMPRESS: "true"
+
+    steps:
+      - name: Install host tools and portlibs
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            bison flex meson python3-mako python3-distutils ccache
+          dkp-pacman -Sy --needed --noconfirm deko3d switch-glm switch-ntfs-3g switch-lwext4
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+
+      - name: Fetch submodules
+        run: |
+          git config --global --add safe.directory '*'
+          git submodule init
+          # Windows/Android-only binaries that the Switch build never touches
+          git config submodule.Externals/Qt.update none
+          git config submodule.Externals/FFmpeg-bin.update none
+          git config submodule.Externals/libadrenotools.update none
+          git submodule update --recursive --depth 1 --jobs 8
+
+      - name: Fetch upstream base tag for the version string
+        continue-on-error: true
+        run: |
+          git fetch --no-tags https://github.com/PalindromicBreadLoaf/nezumiiruka.git \
+            'refs/tags/2606:refs/tags/2606'
+          git describe --always --long --dirty
+
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: .ccache
+          key: ccache-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ github.ref_name }}-
+            ccache-
+
+      - name: Configure
+        run: |
+          cmake -S . -B build/switch -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/cmake/Switch.cmake \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DENABLE_CCACHE=ON
+
+      - name: Build
+        run: |
+          ccache -z || true
+          cmake --build build/switch --target nezumiiruka_nro -j$(nproc)
+          ccache -s || true
+
+      - name: Package
+        run: |
+          mkdir -p package/switch/nezumiiruka
+          cp build/switch/Binaries/nezumiiruka.nro package/switch/nezumiiruka/
+          ls -la package/switch/nezumiiruka
+          sha256sum package/switch/nezumiiruka/nezumiiruka.nro
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nezumiiruka-ko-${{ github.sha }}
+          path: package/
+          if-no-files-found: error
