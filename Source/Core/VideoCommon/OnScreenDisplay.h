@@ -52,4 +52,8 @@ void ClearMessages();
 
 void SetObscuredPixelsLeft(int width);
 void SetObscuredPixelsTop(int height);
+
+// Lets a frontend rewrite messages before they are queued (used for UI translation).
+using MessageFilter = std::string (*)(std::string message);
+void SetMessageFilter(MessageFilter filter);
 }  // namespace OSD

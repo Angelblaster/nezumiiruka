@@ -26,6 +26,7 @@
 #include "DolphinSwitch/MemoryCardsSwitch.h"
 #include "DolphinSwitch/ShellFilePickerSwitch.h"
 #include "DolphinSwitch/ShellFormatSwitch.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "UICommon/GameFile.h"
 
 namespace Shell
@@ -115,7 +116,7 @@ class SaveCell final : public brls::DetailCell
 public:
   explicit SaveCell(const Save& save)
   {
-    setText(save.title);
+    setText(SwitchTranslation::Verbatim(save.title));
     setDetailText(FormatBlocks(save.file.blocks.size()));
 
     auto* icon = new brls::Image();
@@ -383,8 +384,8 @@ private:
     labels.push_back("Delete");
     actions.push_back([this, entry, neighbour] { Delete(entry, neighbour); });
 
-    const std::string title =
-        save->comment.empty() ? save->title : fmt::format("{} – {}", save->title, save->comment);
+    const std::string title = SwitchTranslation::Verbatim(
+        save->comment.empty() ? save->title : fmt::format("{} – {}", save->title, save->comment));
     ShowDropdown(title, labels, [actions](int index) { brls::sync(actions[index]); });
   }
 

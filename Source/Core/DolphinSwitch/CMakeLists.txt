@@ -43,6 +43,8 @@ add_executable(nezumiiruka
   ShellSystemSwitch.h
   ShellUpdaterSwitch.cpp
   ShellUpdaterSwitch.h
+  TranslationSwitch.cpp
+  TranslationSwitch.h
   UpdaterSwitch.cpp
   UpdaterSwitch.h
   UsbStorageSwitch.cpp
@@ -111,10 +113,27 @@ add_custom_command(
   VERBATIM)
 add_custom_target(nezumiiruka_romfs_sys DEPENDS "${_sys_stamp}")
 
+# UI translation tables (see TranslationSwitch.h).
+file(GLOB _translation_sources CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/Languages/switch/*.tsv")
+set(_translation_files)
+foreach(_translation ${_translation_sources})
+  get_filename_component(_translation_name "${_translation}" NAME)
+  set(_out "${BOREALIS_ROMFS_DIR}/translations/${_translation_name}")
+  add_custom_command(
+    OUTPUT "${_out}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${BOREALIS_ROMFS_DIR}/translations"
+    COMMAND "${CMAKE_COMMAND}" -E copy "${_translation}" "${_out}"
+    DEPENDS "${_translation}"
+    VERBATIM)
+  list(APPEND _translation_files "${_out}")
+endforeach()
+add_custom_target(nezumiiruka_romfs_translations DEPENDS ${_translation_files})
+
 dkp_add_asset_target(nezumiiruka_romfs "${BOREALIS_ROMFS_DIR}")
-add_dependencies(nezumiiruka_romfs borealis_romfs_files nezumiiruka_romfs_sys)
+add_dependencies(nezumiiruka_romfs borealis_romfs_files nezumiiruka_romfs_sys
+                 nezumiiruka_romfs_translations)
 set_target_properties(nezumiiruka_romfs PROPERTIES
-  DKP_ASSET_FILES "${BOREALIS_ROMFS_FILES};${_sys_stamp}")
+  DKP_ASSET_FILES "${BOREALIS_ROMFS_FILES};${_sys_stamp};${_translation_files}")
 
 # Defines the `nezumiiruka_nro` target that the Switch build is driven through.
 nx_create_nro(nezumiiruka

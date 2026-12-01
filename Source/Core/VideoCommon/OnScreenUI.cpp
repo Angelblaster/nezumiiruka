@@ -31,6 +31,7 @@
 #include "VideoCommon/VertexManagerBase.h"
 #include "VideoCommon/VideoConfig.h"
 
+#include <atomic>
 #include <inttypes.h>
 #include <mutex>
 
@@ -44,6 +45,7 @@ namespace
 std::mutex s_host_ui_mutex;
 std::function<void()> s_host_ui_callback;
 std::function<void()> s_host_ui_release_callback;
+std::atomic<OnScreenUI::FontSetupCallback> s_font_setup_callback{nullptr};
 }  // namespace
 
 bool OnScreenUI::Initialize(u32 width, u32 height, float scale)
@@ -102,6 +104,9 @@ bool OnScreenUI::Initialize(u32 width, u32 height, float scale)
     io.Fonts->Clear();
     io.Fonts->AddFontFromFileTTF(file.c_str());
   }
+
+  if (const FontSetupCallback font_setup = s_font_setup_callback.load(std::memory_order_relaxed))
+    font_setup(*io.Fonts);
 
   // Setup new font management behavior
   io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures | ImGuiBackendFlags_RendererHasVtxOffset;
@@ -542,6 +547,11 @@ void OnScreenUI::SetHostUICallback(std::function<void()> callback)
 {
   std::lock_guard host_ui_lock(s_host_ui_mutex);
   s_host_ui_callback = std::move(callback);
+}
+
+void OnScreenUI::SetFontSetupCallback(FontSetupCallback callback)
+{
+  s_font_setup_callback.store(callback, std::memory_order_relaxed);
 }
 
 void OnScreenUI::SetHostUIReleaseCallback(std::function<void()> callback)

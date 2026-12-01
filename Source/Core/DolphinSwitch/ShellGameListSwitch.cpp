@@ -24,6 +24,7 @@
 #include "DolphinSwitch/ShellFormatSwitch.h"
 #include "DolphinSwitch/ShellSettingsSwitch.h"
 #include "DolphinSwitch/ShellSystemSwitch.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "UICommon/GameFile.h"
 #include "UICommon/UICommon.h"
 
@@ -74,7 +75,7 @@ public:
   GameCell(GamePtr game, std::function<void(GameCell*)> on_focus)
       : m_game(std::move(game)), m_on_focus(std::move(on_focus))
   {
-    setText(GetTitle(*m_game));
+    setText(SwitchTranslation::Verbatim(GetTitle(*m_game)));
     setDetailText(GetShortPlatformName(*m_game));
     setDetailTextColor(ThemeColour("brls/text_disabled"));
   }
@@ -472,8 +473,9 @@ void GameListView::FocusRow(size_t row)
 
 void GameListView::ShowDetails(const GamePtr& game)
 {
-  m_title->setText(GetTitle(*game));
-  m_maker->setText(game->GetMaker(UICommon::GameFile::Variant::LongAndPossiblyCustom));
+  m_title->setText(SwitchTranslation::Verbatim(GetTitle(*game)));
+  m_maker->setText(SwitchTranslation::Verbatim(
+      game->GetMaker(UICommon::GameFile::Variant::LongAndPossiblyCustom)));
   m_platform->setText(GetPlatformName(*game));
   m_region->setText(GetRegionName(*game));
 
@@ -489,7 +491,7 @@ void GameListView::ShowDetails(const GamePtr& game)
                                                    brls::Visibility::VISIBLE);
 
   m_time->setText(FormatTimePlayed(GetTimePlayed(*game)));
-  m_file->setText(game->GetFileName());
+  m_file->setText(SwitchTranslation::Verbatim(game->GetFileName()));
   m_size->setText(UICommon::FormatSize(game->GetFileSize()));
   m_format->setText(GetFormatText(*game));
 

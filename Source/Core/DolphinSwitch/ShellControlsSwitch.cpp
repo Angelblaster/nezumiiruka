@@ -25,6 +25,7 @@
 
 #include "Common/StringUtil.h"
 #include "Core/HW/GCPadEmu.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "InputCommon/ControlReference/ControlReference.h"
 #include "InputCommon/ControllerEmu/Control/Control.h"
 #include "InputCommon/ControllerEmu/ControlGroup/Attachments.h"
@@ -249,8 +250,8 @@ std::string DescribeExpression(const std::string& expression)
     }
 
     if (!description.empty())
-      description += " or ";
-    description += *label;
+      description += SwitchTranslation::Tr(" or ");
+    description += SwitchTranslation::Tr(*label);
   }
   return description;
 }

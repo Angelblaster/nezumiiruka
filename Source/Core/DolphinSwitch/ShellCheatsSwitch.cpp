@@ -20,6 +20,7 @@
 
 #include "Common/Thread.h"
 #include "DolphinSwitch/CheatsSwitch.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "UICommon/GameFile.h"
 
 namespace Shell
@@ -47,16 +48,16 @@ void ShowMessage(const std::string& text)
 template <typename Code>
 std::string GetName(const Code& code)
 {
-  return code.name.empty() ? std::string("Unnamed") : code.name;
+  return code.name.empty() ? std::string("Unnamed") : SwitchTranslation::Verbatim(code.name);
 }
 
 std::string FormatDetails(const std::string& name, const std::string& creator,
                           const std::vector<std::string>& notes,
                           const std::vector<std::string>& lines)
 {
-  std::string text = name;
+  std::string text = SwitchTranslation::Tr(name);
   if (!creator.empty())
-    text += fmt::format("\nby {}", creator);
+    text += "\n" + SwitchTranslation::Format("by {}", creator);
 
   if (!notes.empty())
   {
@@ -71,9 +72,10 @@ std::string FormatDetails(const std::string& name, const std::string& creator,
   for (size_t i = 0; i < lines.size() && i < MAX_DETAIL_LINES; ++i)
     text += "\n" + lines[i];
   if (lines.size() > MAX_DETAIL_LINES)
-    text += fmt::format("\n...and {} more lines", lines.size() - MAX_DETAIL_LINES);
+    text +=
+        "\n" + SwitchTranslation::Format("...and {} more lines", lines.size() - MAX_DETAIL_LINES);
 
-  return text;
+  return SwitchTranslation::Verbatim(text);
 }
 
 std::string GetCreator(const Gecko::GeckoCode& code)

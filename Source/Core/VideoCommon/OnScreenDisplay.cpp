@@ -130,9 +130,23 @@ static float DrawMessage(int index, Message& msg, const ImVec2& position, int ti
   return window_height;
 }
 
+static std::atomic<MessageFilter> s_message_filter{nullptr};
+
+static std::string FilterMessage(std::string message)
+{
+  const MessageFilter filter = s_message_filter.load(std::memory_order_relaxed);
+  return filter ? filter(std::move(message)) : message;
+}
+
+void SetMessageFilter(MessageFilter filter)
+{
+  s_message_filter.store(filter, std::memory_order_relaxed);
+}
+
 void AddTypedMessage(MessageType type, std::string message, u32 ms, u32 argb,
                      const VideoCommon::CustomTextureData::ArraySlice::Level* icon)
 {
+  message = FilterMessage(std::move(message));
   std::lock_guard lock{s_messages_mutex};
 
   // A message may hold a reference to a texture that can only be destroyed on the video thread, so
@@ -148,6 +162,7 @@ void AddTypedMessage(MessageType type, std::string message, u32 ms, u32 argb,
 void AddMessage(std::string message, u32 ms, u32 argb,
                 const VideoCommon::CustomTextureData::ArraySlice::Level* icon)
 {
+  message = FilterMessage(std::move(message));
   std::lock_guard lock{s_messages_mutex};
   s_messages.emplace(MessageType::Typeless, Message(std::move(message), ms, argb, icon));
 }

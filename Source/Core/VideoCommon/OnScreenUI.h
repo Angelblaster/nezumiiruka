@@ -16,6 +16,7 @@
 class NativeVertexFormat;
 class AbstractTexture;
 class AbstractPipeline;
+struct ImFontAtlas;
 struct ImTextureData;
 
 namespace VideoCommon
@@ -63,6 +64,11 @@ public:
 
   static void SetHostUICallback(std::function<void()> callback);
   static void SetHostUIReleaseCallback(std::function<void()> callback);
+
+  // Called after the OSD font is loaded, so a frontend can merge extra glyphs (e.g. a CJK font)
+  // into it.
+  using FontSetupCallback = void (*)(ImFontAtlas& atlas);
+  static void SetFontSetupCallback(FontSetupCallback callback);
 
 private:
   void DrawDebugText();

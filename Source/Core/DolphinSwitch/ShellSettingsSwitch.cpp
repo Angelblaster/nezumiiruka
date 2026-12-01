@@ -64,6 +64,7 @@
 #include "DolphinSwitch/ShellMemoryCardsSwitch.h"
 #include "DolphinSwitch/ShellSystemSwitch.h"
 #include "DolphinSwitch/ShellUpdaterSwitch.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "DolphinSwitch/UpdaterSwitch.h"
 #include "DolphinSwitch/UsbStorageSwitch.h"
 #include "UICommon/GameFile.h"
@@ -683,6 +684,16 @@ void BuildGeneral(PageBuilder& page)
             "some battery.");
 
   page.Header("Interface");
+  if (!page.IsPerGame())
+  {
+    page.Choice(
+        "Language", Config::SWITCH_UI_LANGUAGE,
+        {{SwitchTranslation::Verbatim("한국어"), std::string(SwitchTranslation::LANGUAGE_KOREAN)},
+         {SwitchTranslation::Verbatim("English"),
+          std::string(SwitchTranslation::LANGUAGE_ENGLISH)}},
+        [] { SwitchTranslation::SetLanguage(Config::Get(Config::SWITCH_UI_LANGUAGE)); });
+    page.Note("Menus switch language as they are opened again.");
+  }
   page.Toggle("Show on-screen messages", Config::MAIN_OSD_MESSAGES);
   if (!page.IsPerGame())
   {
@@ -1629,7 +1640,7 @@ void BuildGameGraphicsMods(PageBuilder& page, const UICommon::GameFile& game)
   for (GraphicsModConfig& mod : group->GetMods())
   {
     auto* cell = new brls::BooleanCell();
-    cell->init(mod.m_title, mod.m_enabled, [group, &mod](bool on) {
+    cell->init(SwitchTranslation::Verbatim(mod.m_title), mod.m_enabled, [group, &mod](bool on) {
       mod.m_enabled = on;
       group->SetChangeCount(group->GetChangeCount() + 1);
       group->Save();
@@ -1638,10 +1649,11 @@ void BuildGameGraphicsMods(PageBuilder& page, const UICommon::GameFile& game)
 
     if (!mod.m_description.empty() || !mod.m_author.empty())
     {
-      page.Note(mod.m_author.empty() ?
-                    mod.m_description :
-                    fmt::format("{}{}By {}.", mod.m_description,
-                                mod.m_description.empty() ? "" : " ", mod.m_author));
+      page.Note(SwitchTranslation::Verbatim(
+          mod.m_author.empty() ?
+              mod.m_description :
+              SwitchTranslation::Format("{}{}By {}.", mod.m_description,
+                                        mod.m_description.empty() ? "" : " ", mod.m_author)));
     }
   }
   page.Note("Changes take effect the next time the game starts.");
@@ -2027,7 +2039,7 @@ brls::Activity* CreateGamePropertiesActivity(std::shared_ptr<const UICommon::Gam
   }
 
   auto* frame = new brls::AppletFrame(tabs);
-  frame->setTitle(GetTitle(*game));
+  frame->setTitle(SwitchTranslation::Verbatim(GetTitle(*game)));
   frame->registerAction("Reset to defaults", brls::BUTTON_Y, [context, tabs](brls::View*) {
     auto* dialog = new brls::Dialog("Remove every setting this game overrides?");
     dialog->addButton("Cancel", [] {});

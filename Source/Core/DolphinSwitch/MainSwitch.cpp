@@ -45,6 +45,7 @@
 #include "DolphinSwitch/RiivolutionSwitch.h"
 #include "DolphinSwitch/SettingsSwitch.h"
 #include "DolphinSwitch/ShellSwitch.h"
+#include "DolphinSwitch/TranslationSwitch.h"
 #include "DolphinSwitch/UpdaterSwitch.h"
 #include "DolphinSwitch/UsbStorageSwitch.h"
 #include "InputCommon/ControllerInterface/Horizon/Horizon.h"
@@ -303,6 +304,7 @@ int main(int argc, char* argv[])
   Common::ScopeGuard ui_common_guard([] { UICommon::Shutdown(); });
 
   SwitchSettings::ApplyDefaults();
+  SwitchTranslation::Initialize();
   ControllerProfiles::WritePresets();
 #ifdef HAS_LIBMGBA
   VideoCommon::OnScreenUI::SetHostUIReleaseCallback(GBAOverlay::ReleaseTextures);
