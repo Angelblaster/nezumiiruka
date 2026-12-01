@@ -22,12 +22,14 @@ jobs:
       CCACHE_COMPRESS: "true"
 
     steps:
-      - name: Install host tools and portlibs
+      - name: Install host tools
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
             bison flex meson python3-mako python3-distutils ccache
-          dkp-pacman -Sy --needed --noconfirm deko3d switch-glm switch-ntfs-3g switch-lwext4
+          # pkg.devkitpro.org refuses CI downloads, so rely on what the image ships
+          # (switch-dev + switch-portlibs) and just log the packages this build cares about.
+          dkp-pacman -Q | grep -E "^(libnx|deko3d|devkitA64|switch-glm|switch-ntfs-3g|switch-lwext4|switch-cmake) " || true
 
       - name: Checkout
         uses: actions/checkout@v4
