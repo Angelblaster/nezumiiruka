@@ -108,7 +108,7 @@ ShellSettings	Clock profile	클럭 프로필
 ShellSettings	Stock (memory 1331 MHz)	기본 (메모리 1331 MHz)	
 ShellSettings	Faster memory (1600 MHz)	메모리 클럭 상승 (1600 MHz)	
 ShellSettings	Faster memory and GPU (460 MHz)	메모리·GPU 클럭 상승 (460 MHz)	
-ShellSettings	Faster memory helps most games. GPU is almost always unnecessary.	메모리 클럭 상승은 대부분의 게임에 도움이 됩니다. GPU 클럭 상승은 거의 필요하지 않습니다.	
+ShellSettings	Faster memory helps most games. GPU is almost always unnecessary. Choose "Don't change clocks" when using HorizonOC or sysclk.	메모리 클럭 상승은 대부분의 게임에 도움이 됩니다. GPU 클럭 상승은 거의 필요하지 않습니다. HorizonOC나 sysclk를 사용 중이라면 "클럭 변경 안 함"을 선택해 주세요.	
 ShellSettings	Performance overlay	성능 오버레이	
 ShellSettings	Statistics	통계	
 ShellSettings	Statistics and graphs	통계 + 그래프	
@@ -241,7 +241,6 @@ ShellSettings	Multiplier	배수
 ShellSettings	Flow scale	플로우 스케일	
 ShellSettings	Performance mode	성능 모드	
 ShellSettings	Frame generation raises both CPU and GPU requirements when enabled. You will need to overclock the system to get good results. Nezumiiruka's stastics counters also do not account for latency or cost from lsfg running.	프레임 생성을 켜면 CPU와 GPU 요구 사양이 모두 올라갑니다. 좋은 결과를 얻으려면 시스템 오버클럭이 필요합니다. 또한 Nezumiiruka의 통계 수치에는 lsfg 실행에 따른 지연 시간과 부하가 반영되지 않습니다.	
-ShellSettings	A lower flow scale and performance mode are both faster, at some cost to quality. Increasing the render resolution bumps the GPU workload for both it and framegen. Currently, only the Deko3D renderer supports framegen.	플로우 스케일을 낮추거나 성능 모드를 켜면 화질이 조금 떨어지는 대신 빨라집니다. 렌더링 해상도를 올리면 렌더링과 프레임 생성 모두 GPU 부하가 커집니다. 현재 프레임 생성은 Deko3D 렌더러만 지원합니다.	
 ShellSettings	Allow above 60 Hz	60Hz 초과 허용	
 ShellSettings	Most people should leave this off. It generates frames however fast the game already runs, so a 60 FPS game at 2× presents 120 frames a second, or a 30 FPS game at 4× presents 120 FPS. Only enable it if your display has been overclocked to refresh faster than 60 Hz.	대부분은 꺼 두는 것이 좋습니다. 켜면 게임의 원래 속도와 관계없이 프레임을 생성하므로, 60FPS 게임은 2×에서 초당 120프레임, 30FPS 게임은 4×에서 120FPS로 표시됩니다. 화면 주사율을 60Hz보다 높게 오버클럭한 경우에만 켜 주세요.	
 ShellSettings	Prepare shaders	셰이더 준비	
@@ -487,7 +486,6 @@ ShellSettings	Update channel	업데이트 채널
 ShellSettings	Stable	정식	
 ShellSettings	Beta	베타	
 ShellSettings	Update build	업데이트 빌드	
-ShellSettings	The Vulkan build adds the Vulkan video backend alongside deko3d. Deko3d is more  performant and is what should be used unless an issue is found.	Vulkan 빌드에는 deko3d와 함께 Vulkan 비디오 백엔드가 들어 있습니다. deko3d가 더 빠르므로, 문제가 없다면 deko3d를 사용하는 것이 좋습니다.	
 ShellSettings	Firmware	펌웨어	
 ShellSettings	Memory	메모리	
 ShellSettings	{} of {} MiB in use	{} / {} MiB 사용 중	number
@@ -1158,3 +1156,35 @@ OSD	Achievements are not supported for this title.	이 타이틀은 도전 과�
 OSD	Failed to load achievements for this title.	이 타이틀의 도전 과제를 불러오지 못했습니다.	
 OSD	Disable hardcore mode to enable this code.	이 코드를 쓰려면 하드코어 모드를 꺼 주세요.	
 OSD	Unsupported media change; disabling achievements.	지원되지 않는 디스크 교체라서 도전 과제를 끕니다.	
+
+# --- ShellSettings ---
+ShellSettings	Don't change clocks	클럭 변경 안 함	
+ShellSettings	CPU clock	CPU 클럭	
+ShellSettings	GPU clock	GPU 클럭	
+ShellSettings	Memory clock	메모리 클럭	
+ShellSettings	Higher clocks raise heat and power draw. It's recommended to drop the GPU frequency and bump CPU and RAM to their maximums for optimal performance.	클럭을 높이면 발열과 전력 소모가 늘어납니다. 최적의 성능을 위해 GPU 클럭은 낮추고 CPU와 RAM 클럭은 최대로 올리는 것을 권장합니다.	
+ShellSettings	Precision frame timing	정밀 프레임 타이밍	
+ShellSettings	Spin for the last millisecond of each frame for better pacing. Turn off to save some battery.	프레임마다 마지막 1밀리초를 대기 루프로 맞춰 프레임 간격을 고르게 합니다. 끄면 배터리를 조금 아낄 수 있습니다.	
+ShellSettings	6× (3840×3168) for 4K	6× (3840×3168) 4K용	
+ShellSettings	A lower flow scale and performance mode are both faster, at some cost to quality. Increasing the render resolution bumps the GPU workload for both it and framegen. Currently, only the {} renderer supports framegen.	플로우 스케일을 낮추거나 성능 모드를 쓰면 화질이 조금 떨어지는 대신 빨라집니다. 렌더링 해상도를 높이면 렌더링과 프레임 생성 모두 GPU 부담이 커집니다. 현재 프레임 생성은 {} 렌더러에서만 지원됩니다.	
+ShellSettings	Frame generation switches the display to 120 Hz where it can to allow higher targets.	프레임 생성을 켜면 가능한 경우 화면을 120Hz로 전환해 더 높은 목표 프레임을 쓸 수 있게 합니다.	
+ShellSettings	Emulate Wii Speak	Wii Speak 에뮬레이트	
+ShellSettings	Wii Speak microphone on	Wii Speak 마이크 켜기	
+ShellSettings	Wii Speak volume	Wii Speak 볼륨	
+ShellSettings	Wii Speak uses the console's microphone.	Wii Speak는 본체 마이크를 사용합니다.	
+ShellSettings	Wii Speak listens through a headset microphone plugged into the console.	Wii Speak는 본체에 연결한 헤드셋 마이크로 소리를 듣습니다.	
+ShellSettings	Joy-Con mouse in menus	메뉴에서 Joy-Con 마우스 사용	
+ShellSettings	Joy-Con mouse aims the Wii Remote pointer	Joy-Con 마우스로 Wii 리모컨 포인터 조준	
+ShellSettings	Pointer Joy-Con	포인터용 Joy-Con	
+ShellSettings	Right Joy-Con	오른쪽 Joy-Con	
+ShellSettings	The Vulkan build adds the Vulkan video backend alongside {0}. {0} is more performant and is what should be used unless an issue is found.	Vulkan 빌드는 {0}에 더해 Vulkan 비디오 백엔드를 제공합니다. 성능은 {1} 쪽이 더 좋으므로 문제가 없다면 {1} 사용을 권장합니다.	
+
+# --- PauseMenu ---
+PauseMenu	CPU clock (experimental)	CPU 클럭 (실험적)	
+PauseMenu	GPU clock (experimental)	GPU 클럭 (실험적)	
+PauseMenu	Memory clock (experimental)	메모리 클럭 (실험적)	
+PauseMenu	Unavailable	사용 불가	
+
+# --- ShellControls ---
+ShellControls	Touch screen or Joy-Con mouse in use	터치스크린 또는 Joy-Con 마우스 사용 중	
+ShellControls	Touch screen or Joy-Con mouse	터치스크린 또는 Joy-Con 마우스	

@@ -165,3 +165,17 @@ size
 digest
 ReleaseNotes.txt
 number
+unchanged
+clocks: CPU {}, GPU {}, memory {}; clock profile {} (configuration {})\n
+none
+{} MHz
+{}.{} MHz
+-12 dB
+-6 dB
++6 dB
++12 dB
++18 dB
++24 dB
+borealis.log
+nezumiiruka-ounce.nro
+nezumiiruka-ounce-vulkan.nro

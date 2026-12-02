@@ -3,6 +3,7 @@ name: Build nezumiiruka.nro (Korean)
 on:
   push:
     branches:
+      - master
       - ko-v1.1.1
     paths-ignore:
       - '**.md'
